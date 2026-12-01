@@ -1,0 +1,1812 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Navdhara AI Verse | Dairy Management</title>
+    <link rel="stylesheet" href="css/style.css?v=20261125-same-app-veterinary">
+    <script>
+    (() => {
+        const farm = JSON.parse(sessionStorage.getItem("navdhara_farm") || "null");
+        if (farm?.role === "veterinarian") document.documentElement.classList.add("veterinarian-mode");
+    })();
+    </script>
+</head>
+
+<body>
+
+<div class="app-container">
+
+    
+<!-- SIDEBAR -->
+<aside class="sidebar" id="mainSidebar">
+
+    <div class="brand">
+        <div class="brand-logo">N</div>
+        <div class="sidebar-label brand-text">
+            <h2>Navdhara</h2>
+            <p>A I V E R S E</p>
+        </div>
+    </div>
+
+    <button type="button"
+            class="sidebar-toggle"
+            id="sidebarToggle"
+            aria-label="Expand sidebar"
+            aria-expanded="false">
+        <span>›</span>
+    </button>
+
+    <div class="farm-card">
+        <span class="farm-icon">🌾</span>
+        <div class="sidebar-label">
+            <h3>My Dairy Farm</h3>
+            <p>Farm Management</p>
+        </div>
+    </div>
+
+    <p class="menu-heading sidebar-label">MAIN MENU</p>
+
+    <nav class="sidebar-nav">
+
+        <a href="#dashboard" class="nav-link active"
+           data-section="dashboard" title="Dashboard">
+            <span class="nav-icon">▦</span>
+            <span class="sidebar-label">Dashboard</span>
+        </a>
+
+        <a href="#cows" class="nav-link"
+           data-section="cows" title="Cow Registry">
+            <span class="nav-icon">🐄</span>
+            <span class="sidebar-label">Cow Registry</span>
+        </a>
+
+        <a href="#farmRecords" class="nav-link"
+           data-section="farmRecords" title="Farm Records">
+            <span class="nav-icon">📋</span>
+            <span class="sidebar-label">Farm Records</span>
+        </a>
+
+        <a href="#identification" class="nav-link"
+           data-section="identification" title="AI Identification">
+            <span class="nav-icon">⌕</span>
+            <span class="sidebar-label">AI Identification</span>
+        </a>
+
+        <a href="#monitoring" class="nav-link"
+           data-section="monitoring" title="Live Monitoring">
+            <span class="nav-icon">◉</span>
+            <span class="sidebar-label">Sensor Monitoring</span>
+        </a>
+
+        <a href="#reports" class="nav-link"
+           data-section="reports" title="Reports & Analytics">
+            <span class="nav-icon">▤</span>
+            <span class="sidebar-label">Reports & Analytics</span>
+        </a>
+
+        <a href="#veterinary" class="nav-link" id="veterinaryNavLink"
+           data-section="veterinary" title="Veterinary Care" hidden>
+            <span class="nav-icon">⚕</span>
+            <span class="sidebar-label">Veterinary Care</span>
+        </a>
+
+    </nav>
+
+    <div class="sidebar-bottom">
+
+        <a href="#settings" class="nav-link"
+           data-section="settings" title="Settings">
+            <span class="nav-icon">⚙</span>
+            <span class="sidebar-label">Settings</span>
+        </a>
+
+        <div class="system-status">
+            <span class="status-dot"></span>
+            <span class="sidebar-label">System Online</span>
+        </div>
+
+    </div>
+
+</aside>
+
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <div>
+                <p id="currentDate"></p>
+            </div>
+
+            <div class="topbar-right">
+
+                <select id="languageSelect" aria-label="Select language">
+                    <option value="en">English</option>
+                    <option value="hi">हिन्दी</option>
+                    <option value="mr">मराठी</option>
+                    <option value="gu">ગુજરાતી</option>
+                    <option value="pa">ਪੰਜਾਬੀ</option>
+                    <option value="ta">தமிழ்</option>
+                    <option value="te">తెలుగు</option>
+                    <option value="kn">ಕನ್ನಡ</option>
+                </select>
+
+<div class="profile-menu" id="profileMenu">
+
+    <button class="profile-trigger" id="profileTrigger" type="button">
+        <div class="admin-avatar" id="profileAvatar">U</div>
+        <div class="profile-trigger-info">
+            <strong id="profileDisplayName">User</strong>
+            <p id="profileDisplayRole">Farm Owner</p>
+        </div>
+        <span class="profile-chevron">⌄</span>
+    </button>
+
+    <div class="profile-dropdown" id="profileDropdown" hidden>
+        <div class="dropdown-user">
+            <strong id="dropdownName">User</strong>
+            <p id="dropdownEmail">user@example.com</p>
+            <span id="dropdownFarm">My Dairy Farm</span>
+        </div>
+
+        <div class="dropdown-divider"></div>
+
+        <button type="button" class="dropdown-logout" id="dropdownLogout">
+            <span>↪</span> Sign out
+        </button>
+    </div>
+
+</div>
+
+                                
+
+            </div>
+
+        </header>
+
+
+        <!-- VETERINARY WORKSPACE · inside the shared Navdhara application -->
+        <section id="veterinary" class="page-section vet-workspace" hidden>
+            <div class="vet-hero">
+                <div class="vet-hero-copy">
+                    <span class="vet-kicker"><span class="vet-live-dot"></span> NAVDHARA CLINICAL NETWORK</span>
+                    <h1>Good care starts with <em>good records.</em></h1>
+                    <p id="vetFarm" class="vet-sub">Connecting to your assigned farm…</p>
+                    <div class="vet-doctor-line"><span class="vet-avatar">✚</span><span><strong id="vetName">Veterinarian</strong><small id="vetCredentials">Verified account workspace</small></span></div>
+                </div>
+                <div class="vet-hero-actions">
+                    <button type="button" class="vet-refresh-btn" id="vetRefresh"><span>↻</span> Refresh records</button>
+                    <button type="button" class="vet-logout-btn" id="vetLogout">Sign out <span>↗</span></button>
+                </div>
+                <div class="vet-hero-art" aria-hidden="true"><div class="vet-orbit orbit-one"></div><div class="vet-orbit orbit-two"></div><div class="vet-cross">✚</div><div class="vet-paw">✦</div></div>
+            </div>
+
+            <div class="vet-section-heading"><div><span class="vet-kicker">FARM OVERVIEW</span><h2>Your clinical snapshot</h2></div><span class="vet-assigned-pill">● Assigned farm access</span></div>
+            <div class="vet-stats">
+                <article class="vet-stat vet-stat-cows"><span class="vet-stat-icon">🐄</span><span class="vet-stat-label">Registered cows</span><strong id="vetCowCount">—</strong><small>In your assigned farm</small></article>
+                <article class="vet-stat vet-stat-open"><span class="vet-stat-icon">♡</span><span class="vet-stat-label">Open health cases</span><strong id="vetOpenCount">—</strong><small>Need clinical attention</small></article>
+                <article class="vet-stat vet-stat-total"><span class="vet-stat-icon">▤</span><span class="vet-stat-label">Reported cases</span><strong id="vetCaseCount">—</strong><small>Farm health reports</small></article>
+            </div>
+
+            <div class="vet-main-grid">
+                <section class="vet-panel vet-cow-panel">
+                    <div class="vet-panel-heading"><div><span class="vet-kicker">HERD DIRECTORY</span><h2>Cow health records</h2><p>Choose an animal to review its complete health timeline.</p></div><span class="vet-panel-icon">🐄</span></div>
+                    <div class="vet-search-wrap"><span>⌕</span><input id="vetCowSearch" type="search" placeholder="Search by cow name or ID…" autocomplete="off"></div>
+                    <div id="vetCowDirectory" class="vet-list"><div class="vet-loading"><span class="vet-spinner"></span> Loading herd records…</div></div>
+                    <div id="vetCowHealthDetail"></div>
+                </section>
+                <section class="vet-panel vet-cases-panel">
+                    <div class="vet-panel-heading"><div><span class="vet-kicker">CLINICAL INBOX</span><h2>Reported health cases</h2><p>Symptoms submitted by the farm team.</p></div><span class="vet-panel-icon">♡</span></div>
+                    <div id="vetCases" class="vet-list"><div class="vet-loading"><span class="vet-spinner"></span> Loading health cases…</div></div>
+                </section>
+            </div>
+            <div class="vet-footer-note"><span>✚</span> Clinical records are saved to this farm's history. For emergencies, arrange direct veterinary assessment.</div>
+        </section>
+
+        <!-- DASHBOARD -->
+        <section id="dashboard" class="page-section">
+
+            <div class="page-heading">
+                <div>
+                    <h1>Welcome back!</h1>
+                    <p>Here's what's happening on your farm today.</p>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-icon">🐄</div>
+                    <p>Total Cows</p>
+                    <h2 id="totalCows">0</h2>
+                    <span>Registered cattle</span>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">💚</div>
+                    <p>Healthy Cows</p>
+                    <h2 id="healthyCows">--</h2>
+                    <span>Health monitoring</span>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">🧬</div>
+                    <p>AI Identifications</p>
+                    <h2 id="totalIdentifications">--</h2>
+                    <span>AI recognition</span>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">📡</div>
+                    <p>IoT Devices</p>
+                    <h2 id="totalDevices">--</h2>
+                    <span>Connected devices</span>
+                </div>
+
+            </div>
+
+            <div class="content-card">
+
+                <div class="card-heading">
+                    <div>
+                        <h2>Recently Registered Cows</h2>
+                        <p>Your latest cattle registrations</p>
+                    </div>
+
+                    <button class="primary-button"
+                        onclick="document.querySelector('[data-section=cows]').click()">
+                        View All
+                    </button>
+                </div>
+
+                <div id="recentCows">
+                    <p>Loading recent cows...</p>
+                </div>
+
+            </div>
+
+            <div class="content-card">
+
+                <h2>Quick Actions</h2>
+
+                <div class="quick-actions">
+
+                    <button class="quick-action"
+                        onclick="document.querySelector('[data-section=cows]').click()">
+                        <span>➕</span>
+                        <strong>Register Cow</strong>
+                    </button>
+
+                    <button class="quick-action"
+                        onclick="document.querySelector('[data-section=identification]').click()">
+                        <span>🧬</span>
+                        <strong>AI Identification</strong>
+                    </button>
+
+                    <button class="quick-action"
+                        onclick="document.querySelector('[data-section=monitoring]').click()">
+                        <span>📡</span>
+                        <strong>Live Monitoring</strong>
+                    </button>
+
+                </div>
+
+            </div>
+
+        
+
+                    <!-- MILK PRODUCTION OVERVIEW -->
+            <div class="content-card">
+
+                <div class="card-heading">
+                    <div>
+                        <h2>Milk Production Overview</h2>
+                        <p>Track your dairy farm's milk production</p>
+                    </div>
+                    <span class="status-label">Awaiting Data</span>
+                </div>
+
+                <div class="stats-grid">
+
+                    <div class="stat-card">
+                        <div class="stat-icon">🥛</div>
+                        <p>Today's Production</p>
+                        <h2>-- L</h2>
+                        <span>Total milk collected today</span>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon">📈</div>
+                        <p>Weekly Production</p>
+                        <h2>-- L</h2>
+                        <span>Milk collected this week</span>
+                    </div>
+
+                </div>
+
+                <p>
+                    Milk production statistics will appear here
+                    once dairy records are connected.
+                </p>
+
+            </div>
+
+            <!-- MILK PRODUCTION ANALYTICS -->
+<div class="content-card">
+
+    <div class="card-heading">
+        <div>
+            <h2>Milk Production Analytics</h2>
+            <p>Weekly milk production trends</p>
+        </div>
+        <span class="status-label">Sample Data</span>
+    </div>
+
+    <div class="production-chart">
+
+        <div class="chart-row">
+            <span>Monday</span>
+            <div class="chart-track">
+                <div class="chart-bar" style="width: 65%"></div>
+            </div>
+            <strong>65 L</strong>
+        </div>
+
+        <div class="chart-row">
+            <span>Tuesday</span>
+            <div class="chart-track">
+                <div class="chart-bar" style="width: 80%"></div>
+            </div>
+            <strong>80 L</strong>
+        </div>
+
+        <div class="chart-row">
+            <span>Wednesday</span>
+            <div class="chart-track">
+                <div class="chart-bar" style="width: 55%"></div>
+            </div>
+            <strong>55 L</strong>
+        </div>
+
+        <div class="chart-row">
+            <span>Thursday</span>
+            <div class="chart-track">
+                <div class="chart-bar" style="width: 90%"></div>
+            </div>
+            <strong>90 L</strong>
+        </div>
+
+        <div class="chart-row">
+            <span>Friday</span>
+            <div class="chart-track">
+                <div class="chart-bar" style="width: 75%"></div>
+            </div>
+            <strong>75 L</strong>
+        </div>
+
+        <div class="chart-row">
+            <span>Saturday</span>
+            <div class="chart-track">
+                <div class="chart-bar" style="width: 85%"></div>
+            </div>
+            <strong>85 L</strong>
+        </div>
+
+        <div class="chart-row">
+            <span>Sunday</span>
+            <div class="chart-track">
+                <div class="chart-bar" style="width: 70%"></div>
+            </div>
+            <strong>70 L</strong>
+        </div>
+
+    </div>
+
+    <p class="chart-note">
+        Illustrative values only. Actual production data will be connected later.
+    </p>
+
+</div>
+
+<!-- HEALTH OVERVIEW -->
+<div class="content-card">
+
+    <div class="card-heading">
+        <div>
+            <h2>Herd Health Overview</h2>
+            <p>Monitor the health status of your cattle</p>
+        </div>
+        <span class="status-label">Awaiting Health Data</span>
+    </div>
+
+    <div class="health-overview-grid">
+
+        <div class="health-item">
+            <div class="health-icon">💚</div>
+            <h3>Healthy</h3>
+            <h2>--</h2>
+            <p>Healthy cattle</p>
+        </div>
+
+        <div class="health-item">
+            <div class="health-icon">⚠️</div>
+            <h3>Under Observation</h3>
+            <h2>--</h2>
+            <p>Require monitoring</p>
+        </div>
+
+        <div class="health-item">
+            <div class="health-icon">🏥</div>
+            <h3>Under Treatment</h3>
+            <h2>--</h2>
+            <p>Receiving treatment</p>
+        </div>
+
+    </div>
+
+    <p class="chart-note">
+        Health statistics will appear once health records are integrated.
+    </p>
+
+</div>
+
+<!-- RECENT FARM ACTIVITY -->
+<div class="content-card">
+
+    <div class="card-heading">
+        <div>
+            <h2>Recent Farm Activity</h2>
+            <p>Stay updated with activities on your farm</p>
+        </div>
+    </div>
+
+    <div class="activity-list">
+
+        <div class="activity-item">
+            <div class="activity-icon">🐄</div>
+            <div class="activity-details">
+                <strong>Cow Registration</strong>
+                <p>New cattle registration events will appear here.</p>
+            </div>
+            <span class="activity-status">Registry</span>
+        </div>
+
+        <div class="activity-item">
+            <div class="activity-icon">🧬</div>
+            <div class="activity-details">
+                <strong>AI Identification</strong>
+                <p>Identification history will appear here.</p>
+            </div>
+            <span class="activity-status">AI</span>
+        </div>
+
+        <div class="activity-item">
+            <div class="activity-icon">💚</div>
+            <div class="activity-details">
+                <strong>Health Updates</strong>
+                <p>Health-related activities will appear here.</p>
+            </div>
+            <span class="activity-status">Health</span>
+        </div>
+
+    </div>
+
+</div>
+
+</section>
+
+
+        <!-- COW REGISTRY -->
+         
+        <section id="cows" class="page-section" hidden>
+
+            <div class="page-heading">
+                <div>
+                    <h1>Cow Registry</h1>
+                    <p>Manage your registered cattle</p>
+                </div>
+
+                <button class="primary-button"
+                    onclick="document.getElementById('registerCowForm').scrollIntoView({behavior:'smooth'})">
+                    + Register New Cow
+                </button>
+            </div>
+
+
+            <!-- COW LIST -->
+            <div class="content-card">
+
+                <input
+                    type="text"
+                    id="cowSearch"
+                    class="search-input"
+                    placeholder="Search by cow ID or name..."
+                >
+
+                <div class="registry-table-wrapper">
+                    <div id="cowRegistryList">
+                        <p>Loading cow registry...</p>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <!-- REGISTER COW -->
+            <div class="content-card" id="registerCowSection">
+
+                <div class="card-heading">
+                    <div>
+                        <h2>Register New Cow</h2>
+                        <p>Add a new cow to your farm registry</p>
+                    </div>
+                </div>
+
+                <form id="registerCowForm">
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label for="cowId">Cow ID / Tag *</label>
+                            <input
+                                type="text"
+                                id="cowId"
+                                name="cow_tag"
+                                placeholder="Example: COW006"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="cowName">Cow Name *</label>
+                            <input
+                                type="text"
+                                id="cowName"
+                                name="name"
+                                placeholder="Enter cow name"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="breed">Breed</label>
+                            <input
+                                type="text"
+                                id="breed"
+                                name="breed"
+                                placeholder="Example: Gir"
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="age">Age (Years)</label>
+                            <input
+                                type="number"
+                                id="age"
+                                name="age"
+                                min="0"
+                                placeholder="Enter age"
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="gender">Gender</label>
+                            <select id="gender" name="gender">
+                                <option value="">Select gender</option>
+                                <option value="Female">Female</option>
+                                <option value="Male">Male</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+<!-- REQUIRED COW PHOTO -->
+<div class="form-group" style="margin-top:20px;">
+    <label for="registrationCowPhoto">Cow Photograph *</label>
+
+    <input
+        type="file"
+        id="registrationCowPhoto"
+        accept="image/jpeg,image/png"
+        multiple
+        hidden
+    >
+
+    <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:8px;">
+        <button
+            type="button"
+            class="primary-button"
+            id="selectRegistrationCowPhoto"
+        >
+            📷 Upload Photograph
+        </button>
+
+        <button
+            type="button"
+            class="secondary-button"
+            id="openRegistrationCowCamera"
+        >
+             Capture with Webcam
+        </button>
+    </div>
+
+    <div
+        id="registrationCowPhotoPreviewContainer"
+        hidden
+        style="margin-top:14px;"
+    >
+        <img
+            id="registrationCowPhotoPreview"
+            alt="Selected cow photograph preview"
+            style="display:block;max-width:260px;max-height:220px;object-fit:contain;border-radius:12px;margin-bottom:10px;"
+        >
+
+        <button
+            type="button"
+            class="cancel-button"
+            id="removeRegistrationCowPhoto"
+        >
+            Remove Photograph
+        </button>
+    </div>
+
+    <p id="registrationCowPhotoMessage" class="upload-hint">
+        Add one or more clear muzzle photos from different angles. Minimum: 1 photo; no maximum. Each photo must be JPG/PNG and under 5 MB.
+    </p>
+</div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="primary-button">
+                            Save Cow Details
+                        </button>
+                    </div>
+
+                    <p id="registrationMessage"></p>
+
+                </form>
+
+            </div>
+
+        </section>
+
+
+
+
+        
+
+            <!-- FARM RECORDS SECTION -->
+ <section id="farmRecords" class="page-section" hidden>
+
+    <div class="page-header">
+        <h1>Farm Records</h1>
+        <p>Manage cattle health and daily milk production.</p>
+    </div>
+
+    
+<div class="records-tabs">
+    <button
+        type="button"
+        id="healthTabButton"
+        class="records-tab-button is-active"
+        aria-selected="true"
+        role="tab"
+        aria-controls="healthRecordsPanel">
+        Health Records
+    </button>
+
+    <button
+        type="button"
+        id="milkTabButton"
+        class="records-tab-button"
+        aria-selected="false"
+        role="tab"
+        aria-controls="milkRecordsPanel">
+        Milk Production
+    </button>
+</div>
+
+
+    <div id="healthRecordsPanel">
+        <h2>Health Records</h2>
+        <p>Vaccinations, treatments, illnesses and checkups.</p>
+
+<div class="content-card">
+    <h3>Report a cow health concern</h3>
+    <p>Share symptoms with veterinarians assigned to this farm.</p>
+    <form id="vetCaseForm" class="settings-form">
+        <div class="form-group"><label for="vetCaseCow">Cow</label><select id="vetCaseCow" required><option value="">Select a cow</option></select></div>
+        <div class="form-group"><label for="vetCaseSeverity">Urgency</label><select id="vetCaseSeverity"><option value="low">Low</option><option value="moderate" selected>Moderate</option><option value="high">High</option><option value="emergency">Emergency</option></select></div>
+        <div class="form-group"><label for="vetCaseSymptoms">Symptoms</label><textarea id="vetCaseSymptoms" required placeholder="Describe what you observed"></textarea></div>
+        <div class="form-group"><label for="vetCaseSince">Observed since</label><input id="vetCaseSince" placeholder="e.g. Since yesterday"></div>
+        <div class="form-group"><label for="vetCaseAppetite">Appetite change</label><input id="vetCaseAppetite" placeholder="Eating less / normal / not eating"></div>
+        <div class="form-group"><label for="vetCaseMilk">Milk production change</label><input id="vetCaseMilk" placeholder="Reduced / unchanged / stopped"></div>
+        <div class="form-group"><label for="vetCaseTemperature">Measured temperature (°C)</label><input id="vetCaseTemperature" type="number" min="20" max="50" step="0.1"></div>
+        <div class="form-group"><label for="vetCaseNotes">Additional notes</label><textarea id="vetCaseNotes"></textarea></div>
+        <button class="primary-button" type="submit">Send to farm veterinarian</button><p id="vetCaseMessage"></p>
+    </form>
+    <h3>Reported health concerns</h3><div id="vetCaseList">Loading health concerns…</div>
+    <p class="vet-note">For severe symptoms or emergencies, contact a veterinarian directly. Navdhara is not an emergency service.</p>
+</div>
+
+<div class="record-form-container">
+
+    <h3>Add Health Record</h3>
+
+    <form id="healthRecordForm">
+
+        <label for="healthCowTag">Select Cow</label>
+        <select id="healthCowTag" required>
+            <option value="">Loading cows...</option>
+        </select>
+
+        <label for="healthRecordType">Record Type</label>
+        <select id="healthRecordType" required>
+            <option value="">Select Type</option>
+            <option value="vaccination">Vaccination</option>
+            <option value="checkup">Routine Checkup</option>
+            <option value="illness">Illness</option>
+            <option value="treatment">Treatment</option>
+            <option value="other">Other</option>
+        </select>
+
+        <label for="healthTitle">Title</label>
+        <input type="text" id="healthTitle" required
+               placeholder="e.g. Annual vaccination">
+
+        <label for="healthDescription">Description</label>
+        <textarea id="healthDescription"
+                  placeholder="Enter details"></textarea>
+
+        <label for="healthRecordDate">Record Date</label>
+        <input type="date" id="healthRecordDate" required>
+
+        <label for="healthVeterinarian">Veterinarian</label>
+        <input type="text" id="healthVeterinarian"
+               placeholder="Veterinarian name">
+
+        <label for="healthMedication">Medication</label>
+        <textarea id="healthMedication"
+                  placeholder="Medication details"></textarea>
+
+        <label for="healthNextDueDate">Next Due Date</label>
+        <input type="date" id="healthNextDueDate">
+
+        <button type="submit" class="primary-button">
+            Save Health Record
+        </button>
+
+        <p id="healthFormMessage"></p>
+
+    </form>
+
+    <h3>Health Record History</h3>
+    <div id="healthRecordList"></div>
+
+</div>
+
+    </div>
+
+    <div id="milkRecordsPanel" hidden>
+        <h2>Milk Production</h2>
+        <p>Daily milk production for each registered cow.</p>
+        
+<div class="record-form-container">
+
+    <h3>Add Daily Milk Production</h3>
+
+    <form id="milkRecordForm">
+
+        <label for="milkCowTag">Select Cow</label>
+        <select id="milkCowTag" required>
+            <option value="">Loading cows...</option>
+        </select>
+
+        <label for="milkProductionDate">Production Date</label>
+        <input type="date" id="milkProductionDate" required>
+
+        <label for="morningLitres">Morning Production (Litres)</label>
+        <input type="number" id="morningLitres"
+               min="0" step="0.01" value="0" required>
+
+        <label for="afternoonLitres">Afternoon Production (Litres)</label>
+        <input type="number" id="afternoonLitres"
+               min="0" step="0.01" value="0" required>
+
+        <label for="eveningLitres">Evening Production (Litres)</label>
+        <input type="number" id="eveningLitres"
+               min="0" step="0.01" value="0" required>
+
+        <label for="milkNotes">Notes</label>
+        <textarea id="milkNotes"
+                  placeholder="Additional observations"></textarea>
+
+        <div class="milk-total">
+            <strong>Daily Total:</strong>
+            <span id="milkTotalPreview">0.00 Litres</span>
+        </div>
+
+        <button type="submit" class="primary-button">
+            Save Milk Record
+        </button>
+
+        <p id="milkFormMessage"></p>
+
+    </form>
+
+    <h3>Milk Production History</h3>
+    <div id="milkRecordList"></div>
+
+</div>
+
+    </div>
+</section>  <!-- END FARM RECORDS SECTION -->
+
+         
+<!-- AI IDENTIFICATION -->
+<section id="identification" class="page-section" hidden>
+
+    <div class="page-heading">
+        <div>
+            <h1>AI Cow Identification</h1>
+            <p>Identify registered cattle using muzzle recognition technology</p>
+        </div>
+    </div>
+
+    <!-- IDENTIFICATION WORKSPACE -->
+    <div class="identification-grid">
+
+        <!-- IMAGE UPLOAD -->
+        <div class="content-card identification-upload-card">
+
+            <div class="card-heading">
+                <div>
+                    <h2>Upload Muzzle Photograph</h2>
+                    <p>Choose a clear photograph of the cow's muzzle</p>
+                </div>
+            </div>
+
+            <div class="identification-dropzone" id="identificationDropzone">
+
+                <div class="upload-icon">📷</div>
+
+                <h3>Upload Cow Image</h3>
+
+                <p>Choose an image from your device</p>
+
+                <input
+                    type="file"
+                    id="identificationImage"
+                    accept="image/jpeg,image/png"
+                    hidden
+                >
+
+                <button type="button" class="primary-button" id="selectIdentificationImage">
+                    Select Photograph
+                </button>
+
+                <button
+                    type="button"
+                    class="secondary-button"
+                    id="openAICamera"
+                >
+                    📸 Capture with Webcam
+                </button>
+
+                <p class="upload-hint">Supported formats: JPG, JPEG, PNG</p>
+
+            </div>
+
+            <div id="identificationPreviewContainer" hidden>
+
+                <img
+                    id="identificationPreview"
+                    alt="Selected cow muzzle photograph"
+                >
+
+                <button
+                    type="button"
+                    class="cancel-button"
+                    id="removeIdentificationImage"
+                >
+                    Remove Image
+                </button>
+
+            </div>
+
+            <button
+                type="button"
+                class="primary-button identify-button"
+                id="identifyCowButton"
+                disabled
+            >
+                🧬 Identify Cow
+            </button>
+
+            <p id="identificationMessage"></p>
+
+        </div>
+
+        <!-- IDENTIFICATION RESULT -->
+        <div class="content-card identification-result-card">
+
+            <div class="card-heading">
+                <div>
+                    <h2>Identification Result</h2>
+                    <p>Matching results from your registered cattle</p>
+                </div>
+            </div>
+
+            
+<div id="identificationResult" class="identification-empty">
+
+    <div class="result-icon">🔍</div>
+
+    <h3>Awaiting Photograph</h3>
+
+    <p>
+        Upload a cow muzzle photograph to begin
+        the identification process.
+    </p>
+
+</div>
+
+<div id="identificationMatch" class="identification-match" hidden>
+
+    <div class="match-status">
+        <span>✓</span>
+        <strong>Match Found</strong>
+    </div>
+
+    <div class="match-photo">
+        🐄
+    </div>
+
+    <h2 id="matchedCowName">Cow Name</h2>
+    <p id="matchedCowTag">Cow ID</p>
+
+    <div class="match-details">
+
+        <div>
+            <span>Breed</span>
+            <strong id="matchedCowBreed">—</strong>
+        </div>
+
+        <div>
+            <span>Age</span>
+            <strong id="matchedCowAge">—</strong>
+        </div>
+
+    </div>
+
+    <div class="similarity-section">
+
+        <div class="similarity-heading">
+            <span>Similarity Score</span>
+            <strong id="similarityScore">--%</strong>
+        </div>
+
+        <div class="similarity-track">
+            <div id="similarityBar" class="similarity-bar"></div>
+        </div>
+
+    </div>
+
+</div>
+
+    <!-- HOW IT WORKS -->
+    <div class="content-card">
+
+        <h2>How AI Identification Works</h2>
+
+        <div class="identification-steps">
+
+            <div class="identification-step">
+                <span>01</span>
+                <h3>Upload Image</h3>
+                <p>Upload a clear muzzle photograph.</p>
+            </div>
+
+            <div class="identification-step">
+                <span>02</span>
+                <h3>AI Analysis</h3>
+                <p>The recognition model analyses the muzzle features.</p>
+            </div>
+
+            <div class="identification-step">
+                <span>03</span>
+                <h3>Find Match</h3>
+                <p>Compare the image against registered cow references.</p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+        <!-- LIVE MONITORING -->
+
+        
+<!-- SENSOR MONITORING -->
+<section id="monitoring" class="page-section" hidden>
+
+    <div class="page-heading sensor-page-heading">
+        <div>
+            <p class="sensor-eyebrow">NAVDHARA IOT • DEVICE TELEMETRY</p>
+            <h1>Sensor Monitoring</h1>
+            <p>Live environmental readings from your ESP32 device</p>
+        </div>
+        <div class="sensor-connection" id="sensorConnection">
+            <span class="sensor-connection-dot"></span>
+            <span id="sensorConnectionText">Checking connection…</span>
+        </div>
+    </div>
+
+    <div class="sensor-device-strip">
+        <div>
+            <span class="sensor-device-icon">📡</span>
+            <div>
+                <strong>IoT Device Network</strong>
+                <p>All registered ESP32 devices · Live telemetry</p>
+            </div>
+        </div>
+        <div class="sensor-updated">
+            <span>LAST RECEIVED</span>
+            <strong id="sensorLastUpdated">Waiting for data</strong>
+        </div>
+        <button type="button" class="secondary-button" id="refreshSensorsButton">↻ Refresh</button>
+    </div>
+
+    <div class="sensor-overview-grid">
+        <article class="sensor-overview-card"><span>📡</span><div><small>TOTAL DEVICES</small><strong id="sensorTotalDevices">0</strong></div></article>
+        <article class="sensor-overview-card"><span>🟢</span><div><small>ONLINE DEVICES</small><strong id="sensorOnlineDevices">0</strong></div></article>
+        <article class="sensor-overview-card"><span>⚪</span><div><small>OFFLINE / STALE</small><strong id="sensorOfflineDevices">0</strong></div></article>
+    </div>
+
+    <div class="content-card cow-heat-risk-card">
+        <div class="card-heading">
+            <div>
+                <h2>🐄 Cow-wise Heat Stress Risk</h2>
+                <p>Individual cow profiles using the current shared farm environment</p>
+            </div>
+            <span class="sensor-live-tag">THI • ENVIRONMENTAL INDICATOR</span>
+        </div>
+        <div id="cowHeatEnvironment" class="cow-heat-environment">
+            <p>Loading farm environmental conditions…</p>
+        </div>
+        <div id="cowHeatProfiles" class="cow-heat-profiles">
+            <p class="sensor-history-empty">Loading registered cow profiles…</p>
+        </div>
+        <p class="sensor-data-note">Important: all cows currently share the same farm-level temperature and humidity reading. These cards do not represent individual body temperature or diagnosed physiological stress. THI bands are indicative and can vary by breed and conditions.</p>
+    </div>
+
+    <div class="sensor-section-heading">
+        <div><h2>Connected Devices</h2><p>Each device displays its own latest sensor values</p></div>
+    </div>
+    <div id="sensorDeviceGrid" class="sensor-device-grid">
+        <div class="sensor-history-empty">Discovering connected devices…</div>
+    </div>
+
+    <div class="content-card dairy-sensor-panel">
+        <div class="card-heading">
+            <div><h2>Milking Station · Milk Quality & Quantity</h2><p>Record each milking against the cow being milked. All dairy and environment sensors share the same ESP32; each milking session records only assigned dairy readings.</p></div>
+            <span class="sensor-live-tag">SINGLE ESP32 · pH / TURBIDITY / HX711</span>
+        </div>
+        <form id="dairySessionForm" class="dairy-sensor-form">
+            <label>Confirm cow <select id="dairyCowTag" required><option value="">Loading registered cows…</option></select></label>
+            <label>Milking period <select id="dairyMilkingPeriod" required><option value="morning">Morning</option><option value="afternoon">Afternoon</option><option value="evening">Evening</option></select></label>
+            <label>Milk sample type <select id="dairySampleType" required><option value="fresh_raw">Fresh raw milk</option><option value="pasteurised">Pasteurised milk</option></select></label>
+            <label>Milk category <select id="dairyMilkCategory" required><option value="mixed_cow_buffalo">Mixed cow + buffalo</option><option value="cow">Cow milk</option><option value="buffalo">Buffalo milk</option></select></label>
+            <label>ESP32 device ID <input id="dairyDeviceId" value="navdhara_esp32_multisensor" required></label>
+            <button class="primary-button" type="submit">▶ Start Milking Session</button>
+            <p id="dairySessionMessage" role="status"></p>
+        </form>
+        <div id="dairyActiveSession" class="dairy-session-history"><p class="sensor-history-empty">No active milking session.</p></div>
+        <p class="sensor-data-note">Select and confirm the cow before starting. pH, turbidity and milk weight are captured from the ESP32; readings received outside an active session remain unassigned. The 6.6–6.8 pH band is provisional, the turbidity threshold is not validated, and this screening is not a food-safety certification.</p>
+        <h3>Recent cow-wise milking sessions</h3>
+        <div id="dairySessionHistory" class="dairy-session-history">Loading sessions…</div>
+    </div>
+
+    <div class="content-card dairy-sensor-panel">
+        <div class="card-heading"><div><h2>Sensor Calibration Log</h2><p>Record reference checks for every sensor connected to the single ESP32.</p></div><span class="sensor-live-tag">UNCALIBRATED BY DEFAULT</span></div>
+        <form id="dairyCalibrationForm" class="dairy-sensor-form">
+            <label>Sensor <select id="dairyCalibrationType"><option value="ph">PH-4502C · pH</option><option value="turbidity">Turbidity module</option><option value="load_cell">Load cell + HX711</option><option value="dht11_temperature">DHT11 temperature</option><option value="dht11_humidity">DHT11 humidity</option><option value="mq135">MQ135 air-quality response</option></select></label>
+            <label>Reference value <input id="dairyReferenceValue" type="number" step="any" required></label>
+            <label>Measured value <input id="dairyMeasuredValue" type="number" step="any"></label>
+            <label>Unit <input id="dairyCalibrationUnit" required placeholder="pH / kg / ADC / NTU"></label>
+            <label>Method <input id="dairyCalibrationMethod" required minlength="5" maxlength="500" placeholder="Reference buffer / certified mass / standard"></label>
+            <label>Calibration factor <input id="dairyCalibrationFactor" type="number" step="any"></label>
+            <label class="dairy-notes-field">Notes <input id="dairyCalibrationNotes" maxlength="500"></label>
+            <button class="primary-button" type="submit">Save Calibration Record</button>
+            <p id="dairyCalibrationMessage" role="status"></p>
+        </form>
+        <div id="dairyCalibrationHistory" class="dairy-session-history">Loading calibration history…</div>
+    </div>
+
+    <div class="sensor-analytics-grid">
+        <article class="content-card sensor-trend-card">
+            <div class="card-heading"><div><h2>Environmental Trends</h2><p>Recent live readings from the farm ESP32</p></div><span class="sensor-live-tag">LIVE HISTORY</span></div>
+            <div id="sensorTrendCharts" class="sensor-trend-charts"><p class="sensor-history-empty">Collecting live samples for charts…</p></div>
+        </article>
+        <article class="content-card sensor-alert-card">
+            <div class="card-heading"><div><h2>Farm Environment Alerts</h2><p>Rule-based THI and device status notifications</p></div><span class="sensor-live-tag">MONITORING</span></div>
+            <div id="sensorAlertList" class="sensor-alert-list"><p class="sensor-history-empty">Checking current conditions…</p></div>
+            <p class="sensor-data-note">Alerts are environmental indicators, not veterinary diagnoses. Thresholds are indicative and should be reviewed for your herd and climate.</p>
+        </article>
+    </div>
+
+    <div class="content-card sensor-history-card">
+        <div class="card-heading">
+            <div>
+                <h2>Recent Sensor Readings</h2>
+                <p>Latest telemetry messages received and saved by Navdhara</p>
+            </div>
+            <span class="sensor-live-tag">AUTO REFRESH • 3 SEC</span>
+        </div>
+        <div class="sensor-history-wrap">
+            <table class="sensor-history-table">
+                <thead><tr><th>Device ID</th><th>Cow / Scope</th><th>Received at</th><th>Temperature</th><th>Humidity</th><th>MQ135 resistance</th><th>Milk weight</th><th>pH</th><th>Turbidity</th><th>Source</th></tr></thead>
+                <tbody id="sensorHistoryBody"><tr><td colspan="10" class="sensor-history-empty">Waiting for sensor messages…</td></tr></tbody>
+            </table>
+        </div>
+        <p class="sensor-data-note">MQ135 resistance is not a calibrated ppm or air-quality concentration. Values are displayed as reported by the device.</p>
+    </div>
+</section>
+
+
+        
+
+<!-- REPORTS -->
+<section id="reports" class="page-section" hidden>
+
+    <div class="page-heading">
+        <div>
+            <h1>Reports & Analytics</h1>
+            <p>Understand your dairy farm performance</p>
+        </div>
+    </div>
+
+    <div class="content-card dairy-sensor-panel">
+        <div class="card-heading">
+            <div><h2>🐄 Cow Productivity Intelligence</h2><p>Daily production, cow-wise lifetime totals and trend review from completed milking sessions.</p></div>
+            <button type="button" class="secondary-button" id="refreshProductionAnalytics">↻ Refresh</button>
+        </div>
+        <div id="productionAnalyticsSummary" class="stats-grid"><p class="sensor-history-empty">Loading production analytics…</p></div>
+        <div class="sensor-analytics-grid">
+            <article class="content-card sensor-trend-card">
+                <h3>Daily milk production · Last 14 days</h3>
+                <div id="productionDailyTrend" class="sensor-trend-charts">Loading…</div>
+            </article>
+            <article class="content-card sensor-alert-card">
+                <h3>Production review alerts</h3>
+                <div id="productionAlerts" class="sensor-alert-list">Checking trends…</div>
+            </article>
+        </div>
+        <h3>Cow-wise lifetime production</h3>
+        <div id="cowProductionLeaderboard" class="dairy-session-history">Loading cow records…</div>
+        <p class="sensor-data-note">Production totals use completed session weights in kg. Alerts compare the latest 7 days with the preceding 7 days and are review prompts, not disease diagnoses. Active sessions are excluded until finished and saved.</p>
+    </div>
+
+    <!-- FARM PERFORMANCE -->
+    <div class="stats-grid">
+
+        <div class="stat-card">
+            <div class="stat-icon">🐄</div>
+            <p>Total Registered Cows</p>
+            <h2 id="reportTotalCows">--</h2>
+            <span>Farm cattle records</span>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">🥛</div>
+            <p>Milk Production</p>
+            <h2>-- L</h2>
+            <span>Awaiting dairy records</span>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">💚</div>
+            <p>Healthy Cattle</p>
+            <h2>--</h2>
+            <span>Awaiting health records</span>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">🧬</div>
+            <p>AI Identifications</p>
+            <h2>--</h2>
+            <span>Awaiting AI records</span>
+        </div>
+
+    </div>
+
+    <!-- REPORT CATEGORIES -->
+    <div class="content-card">
+
+        <h2>Farm Reports</h2>
+        <p>Explore different categories of farm performance.</p>
+
+        <div class="report-grid">
+
+            <div class="report-item">
+                <div>🐄</div>
+                <h3>Cattle Report</h3>
+                <p>Registration and cattle information.</p>
+                <span>Available after report integration</span>
+            </div>
+
+            <div class="report-item">
+                <div>🥛</div>
+                <h3>Milk Production Report</h3>
+                <p>Daily and monthly milk production.</p>
+                <span>Awaiting dairy records</span>
+            </div>
+
+            <div class="report-item">
+                <div>💚</div>
+                <h3>Health Report</h3>
+                <p>Health status and treatment records.</p>
+                <span>Awaiting health records</span>
+            </div>
+
+            <div class="report-item">
+                <div>🧬</div>
+                <h3>AI Identification Report</h3>
+                <p>Cow identification and matching history.</p>
+                <span>Awaiting AI integration</span>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- REPORT GENERATION -->
+    <div class="content-card">
+
+        <h2>Generate Farm Report</h2>
+        <p>Select a report category and date range.</p>
+
+        <div class="report-form">
+
+            <div class="form-group">
+                <label for="reportType">Report Category</label>
+                <select id="reportType">
+                    <option value="cattle">Cattle Report</option>
+                    <option value="milk">Milk Production</option>
+                    <option value="health">Health Report</option>
+                    <option value="identification">AI Identification</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="reportStartDate">Start Date</label>
+                <input type="date" id="reportStartDate">
+            </div>
+
+            <div class="form-group">
+                <label for="reportEndDate">End Date</label>
+                <input type="date" id="reportEndDate">
+            </div>
+
+        </div>
+
+        <button type="button" class="primary-button" id="generateReportButton">
+            Generate Report
+        </button>
+
+        <p id="reportMessage"></p>
+
+    </div>
+
+</section>
+
+        
+        
+
+        
+        
+<!-- SETTINGS -->
+<section id="settings" class="page-section" hidden>
+
+    <div class="page-heading">
+        <div>
+            <h1>Application Settings</h1>
+            <p>Manage your farm preferences and application configuration</p>
+        </div>
+    </div>
+
+    <!-- FARM PROFILE -->
+    <div class="content-card">
+
+        <h2>🌾 Farm Profile</h2>
+        <p>Manage your farm information.</p>
+
+        <div class="settings-form">
+
+            <div class="form-group">
+                <label for="farmName">Farm Name</label>
+                <input type="text" id="farmName" value="My Dairy Farm">
+            </div>
+
+            <div class="form-group">
+                <label for="farmLocation">Farm Location</label>
+                <input type="text" id="farmLocation" placeholder="Enter farm location">
+            </div>
+
+            <div class="form-group">
+                <label for="farmOwner">Farm Administrator</label>
+                <input type="text" id="farmOwner" value="Admin">
+            </div>
+
+        </div>
+
+        <button type="button" class="primary-button" id="saveFarmSettings">
+            Save Farm Details
+        </button>
+
+        <p id="farmSettingsMessage"></p>
+
+    </div>
+
+    <!-- VETERINARY TEAM -->
+    <div class="content-card" id="veterinaryTeamCard">
+        <h2>Veterinary Team</h2>
+        <p>Invite multiple veterinarians to access this farm's cows and health cases.</p>
+        <form id="vetInviteForm" class="settings-form">
+            <div class="form-group"><label for="vetInviteEmail">Veterinarian email</label><input id="vetInviteEmail" type="email" required placeholder="doctor@example.com"></div>
+            <button type="submit" class="primary-button">Create veterinarian invitation</button>
+        </form>
+        <p id="vetInviteMessage"></p>
+        <div id="vetInviteCodeBox" hidden>
+            <p>Share this one-time code privately with the doctor. It expires in 7 days.</p>
+            <textarea id="vetInviteCode" readonly></textarea>
+            <button type="button" class="secondary-button" id="copyVetInvite">Copy invitation code</button>
+            <p><a href="veterinarian-join.html" target="_blank">Open veterinarian join page</a></p>
+        </div>
+        <h3>Assigned veterinarians</h3><div id="vetTeamList">Loading team…</div>
+    </div>
+
+    <!-- LANGUAGE -->
+    <div class="content-card">
+
+        <h2>🌐 Language Preferences</h2>
+        <p>Choose your preferred dashboard language.</p>
+
+        <div class="settings-form">
+
+            <div class="form-group">
+                <label for="settingsLanguageSelect">Application Language</label>
+
+                <select id="settingsLanguageSelect">
+                    <option value="en">English</option>
+                    <option value="hi">हिन्दी</option>
+                    <option value="mr">मराठी</option>
+                    <option value="gu">ગુજરાતી</option>
+                    <option value="pa">ਪੰਜਾਬੀ</option>
+                    <option value="ta">தமிழ்</option>
+                    <option value="te">తెలుగు</option>
+                    <option value="kn">ಕನ್ನಡ</option>
+                </select>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- NOTIFICATIONS -->
+    <div class="content-card">
+
+        <h2>🔔 Notification Preferences</h2>
+        <p>Manage the types of farm notifications you want to receive.</p>
+
+        <div class="notification-setting">
+            <div>
+                <strong>Health Alerts</strong>
+                <p>Receive alerts about cattle health conditions.</p>
+            </div>
+            <input type="checkbox" id="healthNotifications" checked>
+        </div>
+
+        <div class="notification-setting">
+            <div>
+                <strong>Milk Production Updates</strong>
+                <p>Receive updates about dairy production.</p>
+            </div>
+            <input type="checkbox" id="milkNotifications" checked>
+        </div>
+
+        <div class="notification-setting">
+            <div>
+                <strong>Device Alerts</strong>
+                <p>Receive notifications about IoT device status.</p>
+            </div>
+            <input type="checkbox" id="deviceNotifications" checked>
+        </div>
+
+        <button type="button" class="primary-button" id="saveNotificationSettings">
+            Save Preferences
+        </button>
+
+        <p id="notificationSettingsMessage"></p>
+
+    </div>
+
+    <!-- APPLICATION INFORMATION -->
+    <div class="content-card">
+
+        <h2>ℹ️ Application Information</h2>
+
+        <div class="application-info">
+            <div>
+                <span>Application</span>
+                <strong>Navdhara AI Verse</strong>
+            </div>
+
+            <div>
+                <span>Version</span>
+                <strong>1.0.0</strong>
+            </div>
+
+            <div>
+                <span>Platform</span>
+                <strong>Dairy Farm Management</strong>
+            </div>
+
+            <div>
+                <span>AI Technology</span>
+                <strong>Muzzle Recognition</strong>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- ===================================== -->
+<!-- EDIT COW MODAL -->
+<!-- ===================================== -->
+
+<div id="editCowModal" class="edit-modal" hidden>
+
+    <div class="edit-modal-content">
+
+        <div class="modal-heading">
+            <div>
+                <h2>Edit Cow Details</h2>
+                <p>Update registered cattle information</p>
+            </div>
+
+            <button type="button" id="closeEditModal" class="close-modal">
+                &times;
+            </button>
+        </div>
+
+        <form id="editCowForm">
+
+            <input type="hidden" id="editCowId">
+
+            <div class="form-group">
+                <label for="editCowName">Cow Name</label>
+                <input type="text" id="editCowName" required>
+            </div>
+
+            <div class="form-group">
+                <label for="editBreed">Breed</label>
+                <input type="text" id="editBreed">
+            </div>
+
+            <div class="form-group">
+                <label for="editAge">Age (Years)</label>
+                <input type="number" id="editAge" min="0">
+            </div>
+
+            <div class="form-group">
+                <label for="editGender">Gender</label>
+                <select id="editGender">
+                    <option value="">Select gender</option>
+                    <option value="Female">Female</option>
+                    <option value="Male">Male</option>
+                </select>
+            </div>
+
+            <p id="editMessage"></p>
+
+            <div class="modal-actions">
+
+                <button type="button" id="cancelEdit" class="cancel-button">
+                    Cancel
+                </button>
+
+                <button type="submit" class="primary-button">
+                    Save Changes
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- ===================================== -->
+<!-- COW PROFILE MODAL -->
+<!-- ===================================== -->
+
+<div id="cowProfileModal" class="edit-modal" hidden>
+
+    <div class="edit-modal-content profile-modal">
+
+        <div class="modal-heading">
+
+            <div>
+                <h2>Cow Profile</h2>
+                <p>Complete cattle information</p>
+            </div>
+
+            <button type="button" id="closeProfileModal" class="close-modal">
+                &times;
+            </button>
+
+        </div>
+
+
+        <!-- COW PHOTO -->
+        <div class="profile-photo-section">
+
+            <div id="profileCowPhoto" class="profile-cow-photo">
+                🐄
+            </div>
+
+            <input
+                type="file"
+                id="cowPhotoInput"
+                accept="image/jpeg,image/png"
+                hidden
+            >
+
+            <button
+                type="button"
+                id="uploadCowPhotoButton"
+                class="primary-button"
+            >
+                📷 Upload / Change Photo
+            </button>
+
+            <button
+                type="button"
+                class="secondary-button"
+                id="openCowCamera"
+            >
+                📸 Capture with Webcam
+            </button>
+
+            <p id="photoUploadMessage"></p>
+
+            <h2 id="profileCowName">Cow Name</h2>
+
+            <p id="profileCowTag">Cow ID</p>
+
+        </div>
+
+
+        <!-- COW DETAILS -->
+        <div class="profile-details">
+
+            <div class="profile-detail">
+                <span>Cow ID</span>
+                <strong id="profileId">—</strong>
+            </div>
+
+            <div class="profile-detail">
+                <span>Breed</span>
+                <strong id="profileBreed">—</strong>
+            </div>
+
+            <div class="profile-detail">
+                <span>Age</span>
+                <strong id="profileAge">—</strong>
+            </div>
+
+            <div class="profile-detail">
+                <span>Gender</span>
+                <strong id="profileGender">—</strong>
+            </div>
+
+        </div>
+
+
+        <!-- PROFILE ACTIONS -->
+        <div class="profile-actions">
+
+            <button
+                type="button"
+                id="profileEditButton"
+                class="primary-button"
+            >
+                Edit Cow Details
+            </button>
+
+        </div>
+
+        <!-- COMPLETE COW-WISE RECORDS -->
+        <section id="cowProfileOverview" class="cow-profile-overview" aria-live="polite">
+            <p class="sensor-history-empty">Loading complete cow records…</p>
+        </section>
+
+    </div>
+
+</div>
+
+
+<!-- JAVASCRIPT -->
+<script src="js/translations.js"></script>
+<script>
+(() => {
+    const farm = JSON.parse(sessionStorage.getItem("navdhara_farm") || "null");
+    const source = farm?.role === "veterinarian"
+        ? "js/veterinarian.js?v=vet-workspace-same-app-3"
+        : "js/app.js?v=20261125-farmer-buttons-restored-3";
+    document.write("<scr" + "ipt src='" + source + "'></scr" + "ipt>");
+})();
+</script>
+
+
+<script>
+(() => {
+    const user = JSON.parse(
+        sessionStorage.getItem("navdhara_user") || "null"
+    );
+
+    const farm = JSON.parse(
+        sessionStorage.getItem("navdhara_farm") || "null"
+    );
+
+    if (!sessionStorage.getItem("navdhara_token") || !user) {
+        window.location.replace("login.html");
+        return;
+    }
+
+    const name = user.full_name || "Farmer";
+    const email = user.email || "";
+    const role = farm?.role || "owner";
+    const farmName = farm?.farm_name || "My Dairy Farm";
+    const farmTitle = document.querySelector(".farm-card h3");
+    const farmSubtitle = document.querySelector(".farm-card p");
+    if (farmTitle) farmTitle.textContent = farmName;
+    if (farmSubtitle) farmSubtitle.textContent = role === "veterinarian" ? "Assigned Farm · Veterinary Access" : "Farm Management";
+
+    document.getElementById("profileDisplayName").textContent = name;
+    document.getElementById("profileDisplayRole").textContent =
+        role.charAt(0).toUpperCase() + role.slice(1);
+
+    document.getElementById("profileAvatar").textContent =
+        name.charAt(0).toUpperCase();
+
+    document.getElementById("dropdownName").textContent = name;
+    document.getElementById("dropdownEmail").textContent = email;
+    document.getElementById("dropdownFarm").textContent = farmName;
+
+    const menu = document.getElementById("profileMenu");
+    const trigger = document.getElementById("profileTrigger");
+    const dropdown = document.getElementById("profileDropdown");
+
+    function closeMenu() {
+        menu.classList.remove("open");
+        dropdown.hidden = true;
+        trigger.setAttribute("aria-expanded", "false");
+    }
+
+    trigger.addEventListener("click", () => {
+        const opening = dropdown.hidden;
+        dropdown.hidden = !opening;
+        menu.classList.toggle("open", opening);
+        trigger.setAttribute("aria-expanded", String(opening));
+    });
+
+    document.addEventListener("click", event => {
+        if (!menu.contains(event.target)) closeMenu();
+    });
+
+    document.addEventListener("keydown", event => {
+        if (event.key === "Escape") closeMenu();
+    });
+
+    document.getElementById("dropdownLogout")
+        .addEventListener("click", () => {
+            if (!confirm("Are you sure you want to sign out?")) return;
+
+            sessionStorage.removeItem("navdhara_token");
+            sessionStorage.removeItem("navdhara_user");
+            sessionStorage.removeItem("navdhara_farm");
+
+            window.location.replace("login.html");
+        });
+})();
+</script>
+
+
+<!-- SHARED WEBCAM CAPTURE MODAL -->
+<div id="webcamModal" hidden style="
+    display:none;
+    position:fixed;
+    inset:0;
+    z-index:99999;
+    background:rgba(0,0,0,0.82);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+">
+    <div style="
+        background:white;
+        padding:24px;
+        border-radius:18px;
+        width:min(550px,100%);
+        text-align:center;
+    ">
+        <h2>📸 Webcam Capture</h2>
+        <p id="webcamMessage">Connect your phone as a webcam, then select it below.</p>
+        <label for="webcamDeviceSelect" style="display:block;text-align:left;margin:12px 0 6px;font-weight:600;">Camera device</label>
+        <select id="webcamDeviceSelect" style="width:100%;padding:11px;border:1px solid #d8e2da;border-radius:10px;margin-bottom:12px;">
+            <option value="">Detecting available cameras…</option>
+        </select>
+
+        <video
+            id="webcamVideo"
+            autoplay
+            playsinline
+            style="width:100%;border-radius:12px;background:#111;"
+        ></video>
+
+        <img
+            id="webcamPreview"
+            alt="Captured cow photograph"
+            hidden
+            style="width:100%;border-radius:12px;"
+        >
+
+        <canvas id="webcamCanvas" hidden></canvas>
+
+        <div style="
+            display:flex;
+            flex-wrap:wrap;
+            gap:10px;
+            justify-content:center;
+            margin-top:18px;
+        ">
+            <button type="button" class="primary-button" id="captureWebcamPhoto">
+                Capture
+            </button>
+
+            <button type="button" class="secondary-button" id="retakeWebcamPhoto" hidden>
+                Retake
+            </button>
+
+            <button type="button" class="primary-button" id="useWebcamPhoto" hidden>
+                Use This Photo
+            </button>
+
+            <button type="button" class="cancel-button" id="closeWebcam">
+                Cancel
+            </button>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+</body>
+</html>

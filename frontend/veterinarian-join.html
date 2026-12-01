@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Join a farm · Navdhara Veterinary</title><link rel="stylesheet" href="css/auth.css"><style>.join-card{max-width:540px;margin:5vh auto;padding:30px;background:#fff;border-radius:18px;box-shadow:0 12px 45px #183c2418}.join-card h1{color:#17452d}.join-card label{display:block;margin:14px 0 6px}.join-card input{width:100%;padding:12px;border:1px solid #dce5dd;border-radius:9px}.join-card button{margin-top:20px;width:100%}.join-note{font-size:12px;line-height:1.6;color:#738078}</style></head>
+<body><main class="join-card"><p>NAVDHARA AI VERSE · VETERINARY ACCESS</p><h1>Join your assigned farm</h1><p class="join-note">Use the one-time invitation code shared privately by the farm owner. Your account will be assigned to that farm as a veterinarian.</p>
+<form id="vetJoinForm">
+<label>Invitation code</label><input name="invitation_code" required minlength="20">
+<label>Full name</label><input name="full_name" required minlength="2">
+<label>Phone number</label><input name="phone" required pattern="[0-9]{10}" maxlength="15">
+<label>Professional registration number</label><input name="registration_number" required>
+<label>Qualification</label><input name="qualification" required placeholder="e.g. BVSc & AH">
+<label>Create password</label><input name="password" type="password" required minlength="8">
+<button class="submit-button" type="submit">Create veterinarian account</button><p id="joinMessage" class="form-message"></p></form>
+<p class="join-note">Professional registration details are supplied by the user and are not independently verified by Navdhara. The farm owner should verify credentials before relying on clinical services.</p><a href="login.html">Back to sign in</a></main><script src="js/veterinarian-join.js?v=1"></script></body></html>

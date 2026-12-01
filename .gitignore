@@ -1,0 +1,72 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+**/navdhara_secrets.h
+**/*secrets*.local.*
+*.pem
+*.key
+
+# Local data and user uploads
+*.db
+*.sqlite
+*.sqlite3
+backend/database/*.db*
+uploads/
+media/
+*.log
+*.log.*
+*.bak
+*.backup*
+*.pre-*
+*.vet_*
+
+# Large trained models; obtain privately from project maintainer
+*.pth
+*.pt
+*.ckpt
+*.onnx
+
+# Keep only the currently used ESP32 firmware in this public starter repo
+firmware/NAVDHARA_MultiSensor_MQTT_WiFiManager/
+firmware/NAVDHARA_Uploaded_WebOnly_MQTT/
+firmware/_RETIRED_legacy_single_sensor_ESP32_20261125/
+
+# Arduino / ESP32 generated build output
+**/build/
+**/build*/
+**/.pio/
+*.bin
+*.elf
+*.map
+*.o
+*.a
+*.gz
+*.gz.b64
+*.cache
+compile_commands.json
+sdkconfig
+build.options.json
+build_opt.h
+file_opts
+flash_args
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+
+# Local pointers and diagnostic output
+backend/ai/models_old
+*.err
+*.out

@@ -1,0 +1,799 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#173d2b">
+    <title>Welcome | Navdhara AI Verse</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/onboarding.css">
+</head>
+
+<body>
+
+<main class="onboarding-shell">
+
+    <!-- LEFT: BRAND + ILLUSTRATED FARM -->
+    <aside class="visual-panel">
+
+        <div class="brand">
+            <div class="brand-mark">N</div>
+            <div class="brand-name">
+                NAVDHARA
+                <small>AI VERSE</small>
+            </div>
+        </div>
+
+        <div class="hero-copy">
+            <span class="eyebrow">THE FUTURE OF DAIRY FARMING</span>
+            <h1>Your farm.<br>One <em>intelligent</em><br>future.</h1>
+            <p>
+                Bring your cattle, records and everyday farm decisions
+                together in one thoughtful workspace.
+            </p>
+        </div>
+
+        <div class="farm-art" aria-hidden="true">
+            <div class="art-sun"></div>
+            <div class="art-cloud cloud-one"></div>
+            <div class="art-cloud cloud-two"></div>
+
+            <div class="art-hill hill-back"></div>
+            <div class="art-hill hill-front"></div>
+
+            <div class="art-tree tree-one">♣</div>
+            <div class="art-tree tree-two">♣</div>
+
+            <svg class="art-cow cow-one" viewBox="0 0 180 120">
+                <ellipse cx="83" cy="69" rx="54" ry="30" fill="#fffdf3"/>
+                <path d="M42 52 Q25 27 15 45 L24 67 Q34 69 45 61" fill="#fffdf3"/>
+                <path d="M120 53 Q140 27 153 45 L145 67 Q133 68 121 61" fill="#fffdf3"/>
+                <path d="M126 56 Q153 48 160 68 L151 88 Q135 96 122 81Z" fill="#fffdf3"/>
+                <path d="M137 67 Q149 62 154 73 Q149 82 138 80Z" fill="#d9a69a"/>
+                <path d="M57 48 Q73 39 82 57 Q76 70 60 65Z" fill="#294434"/>
+                <path d="M97 62 Q112 51 126 63 L116 82 Q102 85 95 74Z" fill="#294434"/>
+                <path d="M52 91 L52 114 L64 114 L68 91 M104 91 L105 114 L117 114 L120 88"
+                      fill="#fffdf3" stroke="#294434" stroke-width="3"/>
+                <path d="M30 68 Q11 76 20 92" fill="none"
+                      stroke="#fffdf3" stroke-width="5" stroke-linecap="round"/>
+                <circle cx="145" cy="65" r="2.5" fill="#294434"/>
+            </svg>
+
+            <svg class="art-cow cow-two" viewBox="0 0 180 120">
+                <ellipse cx="83" cy="69" rx="54" ry="30" fill="#fffdf3"/>
+                <path d="M42 52 Q25 27 15 45 L24 67 Q34 69 45 61" fill="#fffdf3"/>
+                <path d="M120 53 Q140 27 153 45 L145 67 Q133 68 121 61" fill="#fffdf3"/>
+                <path d="M126 56 Q153 48 160 68 L151 88 Q135 96 122 81Z" fill="#fffdf3"/>
+                <path d="M137 67 Q149 62 154 73 Q149 82 138 80Z" fill="#d9a69a"/>
+                <path d="M57 48 Q73 39 82 57 Q76 70 60 65Z" fill="#294434"/>
+                <path d="M97 62 Q112 51 126 63 L116 82 Q102 85 95 74Z" fill="#294434"/>
+                <path d="M52 91 L52 114 L64 114 L68 91 M104 91 L105 114 L117 114 L120 88"
+                      fill="#fffdf3" stroke="#294434" stroke-width="3"/>
+                <circle cx="145" cy="65" r="2.5" fill="#294434"/>
+            </svg>
+
+            <div class="art-grass grass-one"></div>
+            <div class="art-grass grass-two"></div>
+            <div class="art-grass grass-three"></div>
+
+            <div class="art-caption">
+                <span></span> A smarter tomorrow starts here.
+            </div>
+        </div>
+
+        <div class="visual-footer">
+            <span>© 2026 Navdhara AI Verse</span>
+            <span>Smart farming. Better living.</span>
+        </div>
+    </aside>
+
+
+    <!-- RIGHT: ONBOARDING WIZARD -->
+    <section class="content-panel">
+
+        <div class="mobile-brand">
+            <div class="brand-mark">N</div>
+            <div class="brand-name">
+                NAVDHARA
+                <small>AI VERSE</small>
+            </div>
+        </div>
+
+        <div class="wizard-card">
+
+            <div class="wizard-topline">
+                <span class="eyebrow">YOUR FARM, YOUR FUTURE</span>
+                <span class="step-counter" id="stepCounter">01 <i>/ 04</i></span>
+            </div>
+
+            <div class="progress-track">
+                <span id="progressFill"></span>
+            </div>
+
+
+            <!-- STEP 1 -->
+            <section class="step active" data-step="0">
+
+                <div class="step-icon">✦</div>
+
+                <h2>Welcome aboard<span class="accent">.</span></h2>
+
+                <p class="lead">
+                    Your journey towards smarter dairy farming
+                    starts right here.
+                </p>
+
+                <div class="welcome-panel">
+                    <div class="avatar" id="farmerInitial">F</div>
+
+                    <div class="welcome-info">
+                        <span class="mini-label">YOUR FARM WORKSPACE</span>
+                        <h3 id="farmerName">Farmer</h3>
+                        <p>Your account has been created successfully.</p>
+                    </div>
+
+                    <span class="check-mark">✓</span>
+                </div>
+
+                <div class="step-actions">
+                    <button class="primary-button" type="button" data-next>
+                        Let's get started <span>→</span>
+                    </button>
+                </div>
+
+            </section>
+
+
+            <!-- STEP 2 -->
+            <section class="step" data-step="1">
+
+                <div class="step-icon">⌂</div>
+
+                <h2>Meet your farm<span class="accent">.</span></h2>
+
+                <p class="lead">
+                    Here's a quick look at the information
+                    you shared during registration.
+                </p>
+
+                <div class="farm-details">
+
+                    <div class="detail-row">
+                        <span>Farm name</span>
+                        <strong id="farmName">Your farm</strong>
+                    </div>
+
+                    <div class="detail-row">
+                        <span>Location</span>
+                        <strong id="farmLocation">Not provided</strong>
+                    </div>
+
+                    <div class="detail-row">
+                        <span>Approx. cattle count</span>
+                        <strong id="cowCount">Not provided</strong>
+                    </div>
+
+                    <div class="detail-row">
+                        <span>Your role</span>
+                        <strong>Farm Owner</strong>
+                    </div>
+
+                </div>
+
+                <p class="privacy-note">
+                    <span>♧</span>
+                    Your workspace is private to you and the staff you authorise.
+                </p>
+
+                <div class="step-actions split">
+                    <button class="text-button" type="button" data-back>← Back</button>
+                    <button class="primary-button" type="button" data-next>
+                        Continue <span>→</span>
+                    </button>
+                </div>
+
+            </section>
+
+
+            <!-- STEP 3 -->
+            <section class="step" data-step="2">
+
+                <div class="step-icon">✧</div>
+
+                <h2>You're all set<span class="accent">.</span></h2>
+
+                <p class="lead">
+                    Your farm workspace is ready.
+                    Here's what you can do with Navdhara.
+                </p>
+
+                <div class="next-list">
+
+                    <div>
+                        <span class="list-icon">🐄</span>
+                        <p>
+                            <strong>Build your herd registry</strong>
+                            <small>Give every cow a profile of its own.</small>
+                        </p>
+                        <b>01</b>
+                    </div>
+
+                    <div>
+                        <span class="list-icon">🥛</span>
+                        <p>
+                            <strong>Keep farm records</strong>
+                            <small>Organise milk production and health history.</small>
+                        </p>
+                        <b>02</b>
+                    </div>
+
+                    <div>
+                        <span class="list-icon">⌁</span>
+                        <p>
+                            <strong>Explore intelligent tools</strong>
+                            <small>Use AI identification and farm monitoring.</small>
+                        </p>
+                        <b>03</b>
+                    </div>
+
+                </div>
+
+                <div class="step-actions split">
+                    <button class="text-button" type="button" data-back>← Back</button>
+                    <button class="primary-button" type="button" data-next>
+                        Add your first cow <span>→</span>
+                    </button>
+                </div>
+
+            </section>
+
+
+            <!-- STEP 4: FIRST COW REGISTRATION -->
+            <section class="step" data-step="3">
+
+                <div class="step-icon">🐄</div>
+
+                <h2>Meet your first cow<span class="accent">.</span></h2>
+
+                <p class="lead">
+                    Register your first animal now, or skip this
+                    and add cattle from your dashboard later.
+                </p>
+
+                <form id="firstCowForm" novalidate>
+
+                    <div class="field-grid">
+
+                        <label>
+                            Cow tag / ID
+                            <input type="text" id="firstCowTag"
+                                   placeholder="e.g. COW008" required maxlength="40">
+                        </label>
+
+                        <label>
+                            Cow name
+                            <input type="text" id="firstCowName"
+                                   placeholder="e.g. Gauri" required maxlength="100">
+                        </label>
+
+                        <label>
+                            Breed
+                            <input type="text" id="firstCowBreed"
+                                   placeholder="e.g. Gir" maxlength="100">
+                        </label>
+
+                        <label>
+                            Age (years)
+                            <input type="number" id="firstCowAge"
+                                   min="0" max="40" step="1" placeholder="e.g. 4">
+                        </label>
+
+                        <label>
+                            Gender
+                            <select id="firstCowGender">
+                                <option value="">Select gender</option>
+                                <option value="Female">Female</option>
+                                <option value="Male">Male</option>
+                            </select>
+                        </label>
+
+                        <label class="photo-field">
+                            Cow photograph
+                            <small>Required · JPG or PNG · Maximum 5 MB</small>
+                            <input type="file" id="firstCowPhoto"
+                                   accept="image/jpeg,image/png" required>
+                        </label>
+
+                        <button type="button" class="camera-button" id="openCowCamera">
+    <span>📷</span> Take photo with camera
+</button>
+
+                    </div>
+
+                    <div class="photo-preview" id="photoPreview" hidden>
+                        <img id="photoPreviewImage" alt="Selected cow photograph">
+                        <button type="button" id="removePhoto" class="remove-photo">
+                            Remove photo
+                        </button>
+                    </div>
+
+                    <!-- LIVE CAMERA MODAL -->
+<div class="camera-modal" id="cowCameraModal" hidden>
+    <div class="camera-box">
+
+        <div class="camera-heading">
+            <div>
+                <h3>Capture cow photograph</h3>
+                <p>Position the cow's muzzle clearly in the frame.</p>
+            </div>
+            <button type="button" id="closeCowCamera" class="camera-close">
+                ✕
+            </button>
+        </div>
+
+        <video id="cowCameraVideo" autoplay playsinline></video>
+
+        <canvas id="cowCameraCanvas" hidden></canvas>
+
+        <div class="camera-controls">
+            <button type="button" id="captureCowPhoto" class="primary-button">
+                📸 Capture
+            </button>
+
+            <button type="button" id="retakeCowPhoto" class="camera-button" hidden>
+                Retake
+            </button>
+
+            <button type="button" id="useCowPhoto" class="primary-button" hidden>
+                Use this photo →
+            </button>
+        </div>
+
+    </div>
+</div>
+
+                    <p class="form-message" id="cowMessage"
+                       role="status" aria-live="polite"></p>
+
+                    <div class="step-actions split">
+
+                        <button class="text-button" type="button" data-back>
+                            ← Back
+                        </button>
+
+                        <div class="final-actions">
+                            <button class="skip-button" type="button" id="skipCow">
+                                Skip for now
+                            </button>
+
+                            <button class="primary-button" type="submit"
+                                    id="registerCowButton">
+                                Register cow <span>→</span>
+                            </button>
+                        </div>
+
+                    </div>
+
+                </form>
+
+            </section>
+
+            <div class="wizard-footer">
+                <span>You can complete your setup at your own pace.</span>
+                <span>✳</span>
+            </div>
+
+        </div>
+
+        <footer class="content-footer">
+            Designed for the people who feed the world.
+        </footer>
+
+    </section>
+
+</main>
+
+
+<script>
+(() => {
+    "use strict";
+
+    const API_BASE_URL = "http://127.0.0.1:8000";
+
+    const token = sessionStorage.getItem("navdhara_token");
+
+    function safeParse(value) {
+        try {
+            return value ? JSON.parse(value) : null;
+        } catch {
+            return null;
+        }
+    }
+
+    const user = safeParse(sessionStorage.getItem("navdhara_user"));
+    const farm = safeParse(sessionStorage.getItem("navdhara_farm"));
+
+    if (!token || !user) {
+        window.location.replace("login.html");
+        return;
+    }
+
+    const steps = [...document.querySelectorAll(".step")];
+    const progressFill = document.getElementById("progressFill");
+    const stepCounter = document.getElementById("stepCounter");
+
+    let currentStep = 0;
+    let previewURL = null;
+
+    // USER 
+    const fullName = user.full_name || user.name || "Farmer";
+
+    document.getElementById("farmerName").textContent = fullName;
+    document.getElementById("farmerInitial").textContent =
+        fullName.trim().charAt(0).toUpperCase();
+
+    document.getElementById("farmName").textContent =
+        farm?.farm_name || "Your farm";
+
+    document.getElementById("farmLocation").textContent =
+        farm?.farm_location || "Not provided";
+
+    const cattleCount =
+        farm?.cow_count ??
+        farm?.cattle_count ??
+        farm?.number_of_cows;
+
+    document.getElementById("cowCount").textContent =
+        cattleCount != null ? `${cattleCount} cows` : "Not provided";
+
+    
+
+    // WIZARD NAVIGATION
+    function showStep(index) {
+        currentStep = Math.max(0, Math.min(3, index));
+        document.querySelector(".wizard-card")
+    .classList.toggle("compact-step", currentStep === 3);
+
+        steps.forEach((step, i) => {
+            step.classList.toggle("active", i === currentStep);
+            step.setAttribute("aria-hidden", String(i !== currentStep));
+        });
+
+        progressFill.style.width =
+            `${((currentStep + 1) / 4) * 100}%`;
+
+        stepCounter.innerHTML =
+            `${String(currentStep + 1).padStart(2, "0")} <i>/ 04</i>`;
+    }
+
+    document.querySelectorAll("[data-next]").forEach(button => {
+        button.addEventListener("click", () => showStep(currentStep + 1));
+    });
+
+    document.querySelectorAll("[data-back]").forEach(button => {
+        button.addEventListener("click", () => showStep(currentStep - 1));
+    });
+
+
+    // PHOTO PREVIEW
+    const photoInput = document.getElementById("firstCowPhoto");
+    const photoPreview = document.getElementById("photoPreview");
+    const previewImage = document.getElementById("photoPreviewImage");
+    const message = document.getElementById("cowMessage");
+
+    function clearPhoto() {
+        if (previewURL) {
+            URL.revokeObjectURL(previewURL);
+            previewURL = null;
+        }
+
+        photoInput.value = "";
+        previewImage.removeAttribute("src");
+        photoPreview.hidden = true;
+    }
+
+photoInput.addEventListener("change", () => {
+    const file = photoInput.files?.[0];
+
+    // Clear only the previous preview, NOT the new file
+    if (previewURL) {
+        URL.revokeObjectURL(previewURL);
+        previewURL = null;
+    }
+
+    previewImage.removeAttribute("src");
+    photoPreview.hidden = true;
+
+    if (!file) return;
+
+    if (
+        !["image/jpeg", "image/png"].includes(file.type) ||
+        file.size === 0 ||
+        file.size > 5 * 1024 * 1024
+    ) {
+        photoInput.value = "";
+
+        message.textContent =
+            "Choose a valid JPG or PNG image smaller than 5 MB.";
+        message.className = "form-message error";
+        return;
+    }
+
+    previewURL = URL.createObjectURL(file);
+    previewImage.src = previewURL;
+    photoPreview.hidden = false;
+
+    message.textContent = "";
+    message.className = "form-message";
+});
+
+
+    document.getElementById("removePhoto").addEventListener(
+        "click", clearPhoto
+    );
+
+
+// ====================================
+// LIVE CAMERA CAPTURE
+// ====================================
+
+const cameraModal = document.getElementById("cowCameraModal");
+const cameraVideo = document.getElementById("cowCameraVideo");
+const cameraCanvas = document.getElementById("cowCameraCanvas");
+
+const captureButton = document.getElementById("captureCowPhoto");
+const retakeButton = document.getElementById("retakeCowPhoto");
+const useButton = document.getElementById("useCowPhoto");
+
+let cameraStream = null;
+
+function stopCowCamera() {
+    if (cameraStream) {
+        cameraStream.getTracks().forEach(track => track.stop());
+        cameraStream = null;
+    }
+
+    cameraVideo.srcObject = null;
+}
+
+function closeCowCamera() {
+    stopCowCamera();
+    cameraModal.hidden = true;
+
+    cameraVideo.hidden = false;
+    cameraCanvas.hidden = true;
+
+    captureButton.hidden = false;
+    retakeButton.hidden = true;
+    useButton.hidden = true;
+}
+
+document.getElementById("openCowCamera").addEventListener(
+    "click", async () => {
+        try {
+            if (!navigator.mediaDevices?.getUserMedia) {
+                throw new Error(
+                    "Camera is unavailable. Open the page using localhost or HTTPS."
+                );
+            }
+
+            cameraStream = await navigator.mediaDevices.getUserMedia({
+                video: {
+                    facingMode: { ideal: "environment" },
+                    width: { ideal: 1280 },
+                    height: { ideal: 720 }
+                },
+                audio: false
+            });
+
+            cameraVideo.srcObject = cameraStream;
+            cameraModal.hidden = false;
+
+            await cameraVideo.play();
+
+        } catch (error) {
+            stopCowCamera();
+
+            message.textContent =
+                error.name === "NotAllowedError"
+                    ? "Please allow camera access in your browser."
+                    : error.message || "Unable to open the camera.";
+
+            message.className = "form-message error";
+        }
+    }
+);
+
+// Capture photograph
+captureButton.addEventListener("click", () => {
+    if (!cameraVideo.videoWidth) return;
+
+    cameraCanvas.width = cameraVideo.videoWidth;
+    cameraCanvas.height = cameraVideo.videoHeight;
+
+    const context = cameraCanvas.getContext("2d");
+
+    context.drawImage(
+        cameraVideo,
+        0,
+        0,
+        cameraCanvas.width,
+        cameraCanvas.height
+    );
+
+    cameraVideo.hidden = true;
+    cameraCanvas.hidden = false;
+
+    captureButton.hidden = true;
+    retakeButton.hidden = false;
+    useButton.hidden = false;
+});
+
+// Retake photograph
+retakeButton.addEventListener("click", () => {
+    cameraVideo.hidden = false;
+    cameraCanvas.hidden = true;
+
+    captureButton.hidden = false;
+    retakeButton.hidden = true;
+    useButton.hidden = true;
+});
+
+// Use captured photograph
+useButton.addEventListener("click", () => {
+    cameraCanvas.toBlob(blob => {
+        if (!blob) {
+            message.textContent = "Could not process the photograph.";
+            message.className = "form-message error";
+            return;
+        }
+
+        if (blob.size > 5 * 1024 * 1024) {
+            message.textContent =
+                "Photograph is larger than 5 MB. Please retake it.";
+            message.className = "form-message error";
+            return;
+        }
+
+        const photoFile = new File(
+            [blob],
+            `cow-camera-${Date.now()}.jpg`,
+            { type: "image/jpeg" }
+        );
+
+        const transfer = new DataTransfer();
+        transfer.items.add(photoFile);
+
+        photoInput.files = transfer.files;
+
+        // Reuse the existing upload preview
+        photoInput.dispatchEvent(
+            new Event("change", { bubbles: true })
+        );
+
+        closeCowCamera();
+
+    }, "image/jpeg", 0.90);
+});
+
+document.getElementById("closeCowCamera").addEventListener(
+    "click", closeCowCamera
+);
+
+// Stop camera if user leaves the page
+window.addEventListener("pagehide", stopCowCamera);
+
+
+
+    // SKIP COW REGISTRATION
+    function openDashboard() {
+        window.location.replace("dashboard.html");
+    }
+
+    document.getElementById("skipCow").addEventListener(
+        "click", openDashboard
+    );
+
+
+    // FIRST COW REGISTRATION
+    const cowForm = document.getElementById("firstCowForm");
+    const submitButton = document.getElementById("registerCowButton");
+
+    cowForm.addEventListener("submit", async event => {
+        event.preventDefault();
+
+        message.textContent = "";
+        message.className = "form-message";
+
+        const cowTag = document.getElementById("firstCowTag").value.trim();
+        const name = document.getElementById("firstCowName").value.trim();
+        const breed = document.getElementById("firstCowBreed").value.trim();
+        const age = document.getElementById("firstCowAge").value;
+        const gender = document.getElementById("firstCowGender").value;
+        const photo = photoInput.files?.[0];
+
+        if (!cowTag || !name) {
+            message.textContent = "Cow tag and cow name are required.";
+            message.classList.add("error");
+            return;
+        }
+
+        if (
+            !photo ||
+            !["image/jpeg", "image/png"].includes(photo.type) ||
+            photo.size === 0 ||
+            photo.size > 5 * 1024 * 1024
+        ) {
+            message.textContent =
+                "Please select a valid JPG or PNG cow photograph smaller than 5 MB.";
+            message.classList.add("error");
+            return;
+        }
+
+        const formData = new FormData();
+
+        formData.append("cow_tag", cowTag);
+        formData.append("name", name);
+        formData.append("breed", breed);
+        formData.append("age", age);
+        formData.append("gender", gender);
+        formData.append("photo", photo);
+
+        submitButton.disabled = true;
+        submitButton.textContent = "Registering...";
+
+        message.textContent =
+            "Saving cow details and generating AI reference...";
+
+        try {
+            const response = await fetch(
+                `${API_BASE_URL}/cows/register`,
+                {
+                    method: "POST",
+                    headers: {
+                        "Authorization": `Bearer ${token}`
+                    },
+                    body: formData
+                }
+            );
+
+            const result = await response.json().catch(() => ({}));
+
+            if (!response.ok) {
+                throw new Error(
+                    result.detail ||
+                    result.message ||
+                    `Registration failed (${response.status}).`
+                );
+            }
+
+            message.textContent =
+                result.message || "Your first cow has been registered!";
+
+            message.classList.add("success");
+
+            setTimeout(openDashboard, 900);
+
+        } catch (error) {
+            message.textContent =
+                error.message || "Could not register the cow. Please try again.";
+
+            message.classList.add("error");
+
+            submitButton.disabled = false;
+            submitButton.innerHTML = 'Register cow <span>→</span>';
+        }
+    });
+
+    showStep(0);
+
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,593 @@
+
+:root {
+    --forest: #173d2b;
+    --green: #286b45;
+    --light-green: #e7f1e7;
+    --cream: #faf9f3;
+    --muted: #788479;
+    --border: #e4e9df;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--forest);
+}
+
+button, input, select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+.auth-page {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    min-height: 100vh;
+}
+
+/* LEFT PANEL */
+
+.visual-panel {
+    min-height: 100vh;
+    background: linear-gradient(145deg, #173d2b, #285b3c);
+    color: white;
+    position: relative;
+    overflow: hidden;
+    padding: 42px 7%;
+    display: flex;
+    flex-direction: column;
+}
+
+.brand, .mobile-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.brand-icon {
+    width: 45px;
+    height: 45px;
+    display: grid;
+    place-items: center;
+    border: 1px solid #a8c9a8;
+    border-radius: 14px;
+    color: #d8edce;
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+}
+
+.brand h2, .mobile-brand h2 {
+    font-size: 17px;
+    letter-spacing: 2px;
+}
+
+.brand span, .mobile-brand span {
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: #b7d1b9;
+}
+
+.hero-copy {
+    margin-top: 90px;
+    position: relative;
+    z-index: 2;
+}
+
+.eyebrow {
+    color: #b9d9b4;
+    font-size: 10px;
+    letter-spacing: 3px;
+    font-weight: 700;
+}
+
+.hero-copy h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(38px, 4.4vw, 66px);
+    line-height: 1.12;
+    margin: 20px 0;
+}
+
+.hero-copy h1 em {
+    color: #b8d7a7;
+    font-weight: 600;
+}
+
+.hero-copy p {
+    color: #d0dfd0;
+    font-size: 14px;
+    line-height: 1.8;
+    max-width: 410px;
+}
+
+/* FARM SCENE */
+
+.farm-scene {
+    position: relative;
+    height: 300px;
+    margin-top: auto;
+    overflow: hidden;
+    border-radius: 20px;
+}
+
+.sun {
+    position: absolute;
+    width: 85px;
+    height: 85px;
+    background: #e7d99d;
+    border-radius: 50%;
+    top: 15px;
+    right: 19%;
+    box-shadow: 0 0 60px #e7d99d66;
+}
+
+.cloud {
+    position: absolute;
+    font-size: 53px;
+    color: white;
+    opacity: .75;
+}
+
+.cloud-one {
+    top: 30px;
+    left: 15%;
+    animation: cloudMove 19s linear infinite alternate;
+}
+
+.cloud-two {
+    top: 75px;
+    right: 8%;
+    font-size: 38px;
+    animation: cloudMove 14s linear infinite alternate-reverse;
+}
+
+.hill {
+    position: absolute;
+    width: 120%;
+    height: 180px;
+    border-radius: 50% 50% 0 0;
+    bottom: 0;
+}
+
+.hill-back {
+    background: #769a6c;
+    left: -25%;
+    bottom: 40px;
+}
+
+.hill-front {
+    background: #a5bd79;
+    left: 15%;
+    bottom: -70px;
+}
+
+.farm-ground {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 65px;
+    background: #587e4d;
+}
+
+.farm-tree {
+    position: absolute;
+    font-size: 45px;
+    z-index: 2;
+}
+
+.tree-one {
+    left: 10%;
+    bottom: 85px;
+}
+
+.tree-two {
+    right: 8%;
+    bottom: 75px;
+}
+
+.cow {
+    position: absolute;
+    z-index: 3;
+    font-size: 68px;
+    bottom: 47px;
+    filter: drop-shadow(0 7px 3px #00000020);
+}
+
+.cow-one {
+    left: 28%;
+    animation: cowWalk 5s ease-in-out infinite;
+}
+
+.cow-two {
+    right: 25%;
+    font-size: 54px;
+    bottom: 50px;
+    animation: cowWalk 6s ease-in-out infinite reverse;
+}
+
+.grass {
+    position: absolute;
+    z-index: 4;
+    bottom: 12px;
+    font-size: 29px;
+    transform-origin: bottom;
+    animation: grassMove 2s ease-in-out infinite alternate;
+}
+
+.grass-one { left: 12%; }
+.grass-two { left: 55%; animation-delay: .5s; }
+.grass-three { right: 8%; animation-delay: 1s; }
+
+.farm-caption {
+    position: absolute;
+    z-index: 5;
+    top: 12px;
+    left: 12px;
+    padding: 10px 14px;
+    background: #173d2bcc;
+    border: 1px solid #ffffff30;
+    border-radius: 30px;
+    font-size: 11px;
+    backdrop-filter: blur(8px);
+}
+
+.live-dot {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    background: #a9df91;
+    border-radius: 50%;
+    margin-right: 7px;
+    animation: pulse 1.5s infinite;
+}
+
+.visual-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    color: #b7d0b9;
+    font-size: 10px;
+    margin-top: 22px;
+}
+
+/* RIGHT PANEL */
+
+.form-panel {
+    min-height: 100vh;
+    padding: 45px 8%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+.mobile-brand {
+    display: none;
+}
+
+.auth-container {
+    width: 100%;
+    max-width: 430px;
+    animation: appear .7s ease both;
+}
+
+.welcome-tag {
+    color: var(--green);
+    font-size: 10px;
+    letter-spacing: 2px;
+    font-weight: 700;
+    margin-bottom: 18px;
+}
+
+.welcome-tag span {
+    font-size: 15px;
+    margin-right: 5px;
+}
+
+.auth-container > h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 38px;
+    margin-bottom: 8px;
+}
+
+.auth-subtitle {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 27px;
+}
+
+.auth-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: #edf1e9;
+    padding: 5px;
+    border-radius: 10px;
+    margin-bottom: 27px;
+}
+
+.auth-tab {
+    padding: 12px 6px;
+    border: none;
+    background: transparent;
+    border-radius: 7px;
+    color: #657467;
+    font-weight: 600;
+    font-size: 12px;
+    transition: .3s;
+}
+
+.auth-tab.active {
+    background: white;
+    color: var(--forest);
+    box-shadow: 0 3px 12px #0000000c;
+}
+
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    animation: appear .4s ease;
+}
+
+.auth-form > label:not(.terms-label) {
+    font-size: 11px;
+    font-weight: 700;
+    margin-top: 5px;
+}
+
+.auth-form input:not([type="checkbox"]),
+.auth-form select {
+    width: 100%;
+    padding: 13px 14px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    outline: none;
+    background: white;
+    color: var(--forest);
+    font-size: 12px;
+    transition: .2s;
+}
+
+.auth-form input:focus,
+.auth-form select:focus {
+    border-color: var(--green);
+    box-shadow: 0 0 0 3px #286b4515;
+}
+
+.password-wrap {
+    display: flex;
+    align-items: center;
+    position: relative;
+}
+
+.password-wrap input {
+    padding-right: 60px !important;
+}
+
+.show-password {
+    position: absolute;
+    right: 13px;
+    background: transparent;
+    border: none;
+    color: var(--green);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.form-options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 8px 0;
+    gap: 8px;
+}
+
+.remember-label, .terms-label {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 11px;
+    color: #667468;
+}
+
+.text-button {
+    background: none;
+    border: none;
+    color: var(--green);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.text-button:hover {
+    text-decoration: underline;
+}
+
+.submit-button {
+    border: none;
+    border-radius: 9px;
+    padding: 15px;
+    background: var(--forest);
+    color: white;
+    font-weight: 700;
+    font-size: 13px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 13px;
+    margin-top: 12px;
+    transition: .3s;
+}
+
+.submit-button span {
+    font-size: 19px;
+}
+
+.submit-button:hover {
+    background: #286b45;
+    transform: translateY(-2px);
+    box-shadow: 0 9px 22px #173d2b25;
+}
+
+.form-bottom {
+    text-align: center;
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 18px;
+}
+
+.signup-section-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 10px;
+    letter-spacing: 1px;
+    font-weight: 700;
+    margin: 5px 0;
+}
+
+.signup-section-title span {
+    color: white;
+    background: var(--green);
+    padding: 5px 7px;
+    border-radius: 5px;
+}
+
+.farm-title {
+    margin-top: 18px;
+}
+
+.password-note {
+    background: var(--light-green);
+    color: var(--green);
+    border-radius: 8px;
+    padding: 12px;
+    font-size: 10px;
+    line-height: 1.6;
+    margin-top: 8px;
+}
+
+.terms-label {
+    margin-top: 8px;
+    align-items: flex-start;
+}
+
+.terms-label input {
+    margin-top: 2px;
+}
+
+.form-message {
+    font-size: 11px;
+    text-align: center;
+    color: var(--green);
+    min-height: 15px;
+}
+
+.right-footer {
+    position: absolute;
+    bottom: 20px;
+    color: #9aa597;
+    font-size: 10px;
+}
+
+/* ANIMATIONS */
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes cowWalk {
+    0%, 100% { transform: translateX(0) translateY(0); }
+    50% { transform: translateX(13px) translateY(-3px); }
+}
+
+@keyframes cloudMove {
+    from { transform: translateX(-12px); }
+    to { transform: translateX(25px); }
+}
+
+@keyframes grassMove {
+    from { transform: rotate(-7deg); }
+    to { transform: rotate(7deg); }
+}
+
+@keyframes pulse {
+    50% { opacity: .3; }
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 900px) {
+    .auth-page {
+        grid-template-columns: 1fr;
+    }
+
+    .visual-panel {
+        display: none;
+    }
+
+    .form-panel {
+        padding: 35px 22px 55px;
+        justify-content: flex-start;
+    }
+
+    .mobile-brand {
+        display: flex;
+        align-self: flex-start;
+        margin-bottom: 65px;
+    }
+
+    .auth-container {
+        max-width: 460px;
+    }
+
+    .right-footer {
+        position: static;
+        margin-top: 45px;
+    }
+}
+
+@media(max-width: 480px) {
+    .auth-container > h2 {
+        font-size: 32px;
+    }
+
+    .mobile-brand {
+        margin-bottom: 45px;
+    }
+
+    .form-panel {
+        padding: 28px 20px 40px;
+    }
+
+    .form-options {
+        font-size: 10px;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+}

@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Navdhara | Veterinary Workspace</title>
+<link rel="stylesheet" href="css/style.css?v=vet-workspace-1">
+<style>
+.vet-shell{max-width:1180px;margin:0 auto;padding:32px 22px}.vet-top{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}.vet-top h1{margin:0;color:#173e2b}.vet-sub{color:#738078}.vet-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:24px 0}.vet-stat,.vet-card{background:#fff;border:1px solid #e4ebe5;border-radius:16px;padding:18px}.vet-stat strong{display:block;font-size:26px;color:#194c32}.vet-list{display:grid;gap:16px}.vet-card h3{margin:0 0 8px}.vet-meta{color:#748078;font-size:13px}.vet-severity{display:inline-block;border-radius:20px;padding:5px 10px;font-size:11px;font-weight:800;background:#eef3ef}.vet-severity.emergency,.vet-severity.high{background:#fff0ed;color:#b33c2c}.vet-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}.vet-form label{display:grid;gap:6px;font-size:13px;color:#56645b}.vet-form input,.vet-form textarea,.vet-form select{width:100%;padding:11px;border:1px solid #dce5dd;border-radius:9px;font:inherit}.vet-form textarea{min-height:80px;resize:vertical}.vet-form .wide{grid-column:1/-1}.vet-form button{justify-self:start}.vet-note{font-size:12px;line-height:1.6;color:#77827a}.vet-empty{padding:28px;text-align:center;color:#7b877f;background:#f7faf7;border-radius:12px}.vet-consult{margin-top:14px;padding-top:14px;border-top:1px solid #edf1ed}.vet-prescription{background:#f4f8f4;padding:14px;border-radius:12px;margin-top:12px}.vet-logout{border:0;background:#edf3ed;padding:10px 14px;border-radius:10px;cursor:pointer}@media(max-width:650px){.vet-stats{grid-template-columns:1fr}.vet-form{grid-template-columns:1fr}.vet-shell{padding:20px 14px}}
+</style>
+</head>
+<body style="background:#f5f8f5">
+<main class="vet-shell">
+<header class="vet-top"><div><p class="vet-sub">NAVDHARA AI VERSE · CLINICAL WORKSPACE</p><h1>Veterinary Dashboard</h1><p id="vetFarm" class="vet-sub">Loading assigned farm…</p></div><div><strong id="vetName"></strong><p id="vetCredentials" class="vet-sub"></p><button class="vet-logout" id="vetLogout">Sign out</button></div></header>
+<section class="vet-stats"><div class="vet-stat"><span class="vet-sub">Registered cows</span><strong id="vetCowCount">—</strong></div><div class="vet-stat"><span class="vet-sub">Open health cases</span><strong id="vetOpenCount">—</strong></div><div class="vet-stat"><span class="vet-sub">Cases in this farm</span><strong id="vetCaseCount">—</strong></div></section>
+<section><h2>Cow health records</h2><p class="vet-sub">Open a cow to review its previous health records, reported concerns and milk-production history.</p><div id="vetCowDirectory" class="vet-list"></div><div id="vetCowHealthDetail"></div></section>
+<section><h2>Farm health cases</h2><p class="vet-sub">Review farmer-reported symptoms, observations and health changes. Only cases from your assigned farm are visible.</p><div id="vetCases" class="vet-list"><div class="vet-empty">Loading cases…</div></div></section>
+<p class="vet-note">Clinical records are authored under your account and registration details. Enter treatment and prescription information only after your own professional assessment. Emergency cases require direct veterinary attention; this portal is not an emergency service.</p>
+</main>
+<script src="js/veterinarian.js?v=vet-workspace-1"></script>
+</body>
+</html>

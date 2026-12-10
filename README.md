@@ -1,4 +1,6 @@
 # NAVDHARA AI VERSE
+
+![Navdhara AI Verse team presentation](docs/images/team-photo.jpg)
 ### An AI-assisted, IoT-connected dairy farm management and milking workflow platform
 
 <p align="center">

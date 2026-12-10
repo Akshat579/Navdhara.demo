@@ -52,7 +52,7 @@ The core design principle is that **farm-wide environmental readings and cow-spe
                            ESP32 DEVKIT
                     DHT11, MQ135, turbidity,
                     TDS, pH input, DS18B20
-                       Weight: simulated
+                    HX711 load cell: live weight
 ```
 
 ---
@@ -304,11 +304,11 @@ The pH signal pin is not interchangeable across sketches. Verify the exact selec
 - Firmware checks whether the device returns a plausible connected reading.
 - The measured point depends on where the probe is physically installed.
 
-**Milk weight / load cell**
-- The project has a planned load-cell/HX711 measurement path.
-- The currently tracked firmware explicitly marks the weight value as simulated because the load cell is unavailable in this prototype.
-- The sketch generates a value from 10 g through 30 g and marks its source as `SIMULATED`.
-- This value is test/demo data and must never be represented as an actual milk yield measurement.
+**Milk weight / load cell (HX711)**
+- The load cell is connected through the HX711 amplifier and provides live milk-weight measurements.
+- The ESP32 reads the measured load, converts it into a weight value and includes it in the device telemetry.
+- Weight readings are available to the active milking session and can be recorded against the selected cow.
+- The load-cell path is operational; measurement accuracy depends on correct mounting, tare and scale-factor calibration.
 
 ### 3.3 Local device dashboard and Wi-Fi
 
@@ -375,7 +375,7 @@ A representative dairy-session payload can look like this:
 }
 ```
 
-This is an example of the backend's dairy-session contract, **not a claim that the currently tracked firmware produces all these calibrated values**. The current tracked sketch sends raw/voltage sensor fields, sets `milk_ph` to null / uncalibrated in its telemetry variant, and marks the generated weight as simulated. It does not provide a validated milk NTU measurement.
+This is an example of the backend's dairy-session contract. The ESP32/HX711 load-cell path supplies live measured weight. Other fields retain their own calibration requirements: the tracked telemetry variant may leave `milk_ph` null / uncalibrated, and raw turbidity voltage is not a validated milk NTU measurement.
 
 Use:
 - A unique `event_id` for each sample.
@@ -471,7 +471,7 @@ Recommended validation work before operational use:
 
 - **pH:** use fresh certified buffer solutions, record temperature and stable raw readings, calculate slope/offset, verify with an independent buffer, and use an electrode suitable for milk samples.
 - **Turbidity:** validate the optical method for milk's opacity and the actual sample container; do not assume a generic water turbidity sensor gives traceable NTU in milk.
-- **Weight:** install the load cell in the real load path, tare the empty container, apply multiple known masses, calculate the scale factor and verify with a separate check mass.
+- **Weight:** the HX711/load-cell path is operational. Keep the empty container tared, verify the scale factor periodically with known check masses, and confirm the load cell is mounted securely in the real milk-weight path.
 - **Temperature:** compare the probe with a traceable thermometer at relevant temperatures.
 - **Environmental sensors:** validate placement, warm-up and repeatability; document MQ135 limitations.
 
@@ -484,7 +484,7 @@ Completed milking records are associated with the selected cow and farm. This su
 - Farm-level production analytics.
 - Correlation of dairy events with the cow's wider profile and health records.
 
-A simulated weight sample is useful for testing the session lifecycle and dashboard behavior, but it must be filtered or clearly labelled in any real production report.
+Live load-cell measurements are associated with the active milking session and can be used in cow-wise production records. Periodic verification with known check masses helps maintain measurement accuracy.
 
 ### 4.7 Veterinary and animal-care connection
 
@@ -692,13 +692,13 @@ The repository's ignore rules are intended to exclude local secrets, databases, 
 | Session telemetry assignment | Present; active-session association is device-based |
 | Calibration record APIs | Present; records do not physically calibrate sensors |
 | Live calibrated milk pH / NTU | Not established by the tracked firmware |
-| Physical HX711 milk weighing | Not active in the tracked sketch; weight is simulated |
+| Physical HX711 milk weighing | Operational; live load-cell measurements are integrated |
 | Production-grade milk safety/adulteration certification | Not implemented |
 
 ## Known integration caveats
 
 1. **Firmware variants differ.** Historical and alternate sketches use different sensor sets, device IDs, MQTT topics and payload shapes. Use the tracked sketch you actually compile and verify its topic.
-2. **The dairy API contract is ahead of some hardware outputs.** The backend can consume normalized dairy fields, but the tracked firmware currently reports raw/voltage sensor values, leaves `milk_ph` uncalibrated/null in its telemetry path and simulates milk weight.
+2. **Some milk-quality signals still need validation.** The load-cell/HX711 path provides live weight measurements. The tracked telemetry variant may still report raw/voltage sensor values and leave `milk_ph` uncalibrated/null; raw turbidity voltage is not a validated NTU measurement.
 3. **Turbidity voltage is not NTU.** Do not pass a raw voltage or ADC count as a calibrated NTU measurement.
 4. **TDS is a water-oriented estimate.** It is not a validated milk TDS measurement.
 5. **One device, one active session assumption.** The current telemetry assignment logic finds the active session by device ID. The operator must select the correct cow and start/finish the session carefully; do not run concurrent cow sessions on the same device.
@@ -714,9 +714,9 @@ The following are logical next steps, not claims that they are already complete:
 - Consolidate the firmware variants into one documented release sketch and one versioned telemetry schema.
 - Complete and validate the pH signal path with a milk-compatible probe and calibration buffers.
 - Validate turbidity methodology on real milk samples before producing NTU values.
-- Install and calibrate the HX711/load-cell assembly for real milk mass measurement.
+- Periodically verify the operational HX711/load-cell assembly against known check masses and inspect its mounting and tare stability.
 - Add sensor-health, stale-data and calibration-expiry indicators.
-- Ensure simulated readings are excluded from real production analytics by default.
+- Add weight-sensor health, drift and tare-status indicators to production analytics.
 - Add deployment configuration, automated tests and CI checks.
 - Move from local SQLite to a managed database when multi-user production deployment requires it.
 - Add monitoring, backups, audit logs and stronger production security controls.

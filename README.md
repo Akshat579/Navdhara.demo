@@ -2,7 +2,7 @@
 ### An AI-assisted, IoT-connected dairy farm management and milking workflow platform
 
 <p align="center">
-  <strong>From the web dashboard to the cowshed â€” one connected view of farm operations.</strong>
+  <strong>From the web dashboard to the cowshed --- one connected view of farm operations.</strong>
 </p>
 
 > **Project status:** Academic / engineering prototype under active development. The repository contains working web and backend modules, AI inference integration, ESP32 firmware, MQTT ingestion, cow-wise milking-session logic and veterinary workflows. Not every physical sensor path is calibrated or production-validated. This README distinguishes implemented software from prototype or pending hardware capabilities.
@@ -13,10 +13,10 @@
 
 Navdhara AI Verse is designed to bring four parts of dairy operations into one platform:
 
-1. **The Web Zone** â€” farm-facing website, dashboard, accounts, cow profiles, records, reports and veterinary workspace.
-2. **The Intelligence Zone** â€” muzzle-image feature extraction and similarity-based cow identification, plus the backend services that connect the modules.
-3. **The Hardware & IoT Zone** â€” ESP32 sensor acquisition, local monitoring, Wi-Fi and secure MQTT telemetry into the backend.
-4. **The Dairy Operations Zone** â€” cow-linked milking sessions, sensor-to-session assignment, milk records, quality screening, production analytics and veterinary workflows.
+1. **The Web Zone** --- farm-facing website, dashboard, accounts, cow profiles, records, reports and veterinary workspace.
+2. **The Intelligence Zone** --- muzzle-image feature extraction and similarity-based cow identification, plus the backend services that connect the modules.
+3. **The Hardware & IoT Zone** --- ESP32 sensor acquisition, local monitoring, Wi-Fi and secure MQTT telemetry into the backend.
+4. **The Dairy Operations Zone** --- cow-linked milking sessions, sensor-to-session assignment, milk records, quality screening, production analytics and veterinary workflows.
 
 The core design principle is that **farm-wide environmental readings and cow-specific milking readings are not the same thing**. Environmental readings describe the shared barn or farm. Dairy readings become associated with a cow only after an operator starts a milking session for that cow.
 
@@ -26,41 +26,33 @@ The core design principle is that **farm-wide environmental readings and cow-spe
 
 ```text
                          NAVDHARA AI VERSE
-â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
-â”‚                         ZONE 1 â€” WEB                                â”‚
-â”‚  Landing page Â· Login Â· Onboarding Â· Farm dashboard Â· Vet workspace â”‚
-â”‚                 HTML / CSS / JavaScript                             â”‚
-â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”¬â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
-                               â”‚ HTTP / JSON
-                               â-¼
-â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
-â”‚                    FASTAPI APPLICATION                              â”‚
-â”‚ Auth Â· Cow records Â· AI routes Â· Health Â· Milk Â· Reports Â· Settings â”‚
-â”‚ Dairy sessions Â· Sensor history Â· Veterinary workflows              â”‚
-â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”¬â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”¬â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
-                   â”‚                             â”‚
-                   â-¼                             â-¼
-          â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”            â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
-          â”‚ SQLite database â”‚            â”‚ Muzzle AI inference  â”‚
-          â”‚ farms, users,   â”‚            â”‚ ResNet50 embeddings  â”‚
-          â”‚ cows, sessions, â”‚            â”‚ cosine similarity    â”‚
-          â”‚ telemetry, etc. â”‚            â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
-          â””â”€â”€â”€â”€â”€â”€â”€â”€â-²â”€â”€â”€â”€â”€â”€â”€â”€â”˜
-                   â”‚ MQTT subscriber
-                   â”‚ MQTT over TLS
-                   â-¼
-          â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
-          â”‚ EMQX Cloud broker   â”‚
-          â””â”€â”€â”€â”€â”€â”€â”€â”€â-²â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
-                   â”‚ Wi-Fi / MQTT
-                   â-¼
-          â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
-          â”‚ ESP32 DevKit        â”‚
-          â”‚ DHT11 Â· MQ135       â”‚
-          â”‚ Turbidity Â· TDS     â”‚
-          â”‚ pH input Â· DS18B20  â”‚
-          â”‚ Weight: simulated   â”‚
-          â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
+                                  |
+                    +-------------+-------------+
+                    |                           |
+              ZONE 1: WEB                 FASTAPI BACKEND
+          HTML / CSS / JavaScript      Auth, cows, AI, milk,
+          Landing, login, dashboard    sensors, reports, vet
+                    |                           |
+                    +-------------+-------------+
+                                  |
+                    +-------------+-------------+
+                    |                           |
+              SQLITE DATABASE              MUZZLE AI
+          Farms, users, cows, sessions   ResNet50 embeddings
+          telemetry and records         cosine similarity
+                    |                           |
+                    +-------------+-------------+
+                                  |
+                           MQTT OVER TLS
+                                  |
+                           EMQX BROKER
+                                  |
+                             WI-FI / MQTT
+                                  |
+                           ESP32 DEVKIT
+                    DHT11, MQ135, turbidity,
+                    TDS, pH input, DS18B20
+                       Weight: simulated
 ```
 
 ---
@@ -96,12 +88,12 @@ The frontend is a separate static website under `frontend/`; the API is served b
 | Veterinary workspace | `frontend/veterinarian.html` | Assigned-farm clinical workspace |
 
 Browser-side behavior is organized in `frontend/js/`:
-- `app.js` â€” main dashboard behavior and API-driven views.
-- `auth.js` â€” authentication-related browser logic.
-- `landing.js` â€” landing-page interactions.
-- `translations.js` â€” language text and translation support.
-- `veterinarian.js` â€” veterinary dashboard interactions.
-- `veterinarian-join.js` â€” invitation acceptance flow.
+- `app.js` --- main dashboard behavior and API-driven views.
+- `auth.js` --- authentication-related browser logic.
+- `landing.js` --- landing-page interactions.
+- `translations.js` --- language text and translation support.
+- `veterinarian.js` --- veterinary dashboard interactions.
+- `veterinarian-join.js` --- invitation acceptance flow.
 
 ### 1.3 Cow and farm management
 
@@ -120,12 +112,12 @@ A cow tag is interpreted within its farm context; the same tag string should not
 ### 1.4 Dashboard and records
 
 The backend exposes modules for:
-- **Health records** â€” create, list, retrieve, update and delete cow health records.
-- **Milk records** â€” record and query milk-production entries, including cow-wise history.
-- **Reports** â€” summary, cattle, milk and health reporting endpoints.
-- **Settings** â€” farm and notification settings.
-- **Sensor views** â€” latest sensor events, event history and heat-stress profiles.
-- **Dairy sensor workflows** â€” calibration records, active sessions, session history and production analytics.
+- **Health records** --- create, list, retrieve, update and delete cow health records.
+- **Milk records** --- record and query milk-production entries, including cow-wise history.
+- **Reports** --- summary, cattle, milk and health reporting endpoints.
+- **Settings** --- farm and notification settings.
+- **Sensor views** --- latest sensor events, event history and heat-stress profiles.
+- **Dairy sensor workflows** --- calibration records, active sessions, session history and production analytics.
 
 ### 1.5 Veterinary workspace
 
@@ -200,7 +192,7 @@ The inference path is:
 
 1. Receive an uploaded muzzle image.
 2. Open the image and convert it to RGB.
-3. Resize to 256 pixels and center-crop to 224 Ã- 224.
+3. Resize to 256 pixels and center-crop to 224 -- 224.
 4. Convert the image to a tensor.
 5. Normalize using ImageNet channel means and standard deviations.
 6. Run the image through the ResNet50 backbone with the classification head replaced by an identity layer.
@@ -287,27 +279,27 @@ The pH signal pin is not interchangeable across sketches. Verify the exact selec
 
 ### 3.2 What each sensor contributes
 
-**DHT11 â€” barn environment**
+**DHT11 --- barn environment**
 - Reads ambient temperature and relative humidity.
 - Supports environmental monitoring and heat-stress context.
 - DHT11 is a low-cost sensor with limited accuracy and resolution; readings should be treated accordingly.
 
-**MQ135 â€” air-quality proxy**
+**MQ135 --- air-quality proxy**
 - Reads the analog output from the MQ135 module.
 - Firmware may derive voltage and resistance-related values.
 - It is not a calibrated ppm instrument by default. Gas concentration claims require calibration against known reference conditions and the relevant gas response.
 
-**Turbidity sensor â€” optical sample signal**
+**Turbidity sensor --- optical sample signal**
 - Captures raw ADC and voltage values.
 - A generic water turbidity module is not automatically calibrated for opaque milk.
 - Do not label a voltage as NTU without a validated calibration method for the actual sample, geometry and sensor.
 
-**TDS meter â€” dissolved-solids estimate**
+**TDS meter --- dissolved-solids estimate**
 - Captures raw ADC and voltage.
 - The firmware applies a conventional water-oriented conversion formula to estimate ppm.
 - This is a water-based estimate, not a validated milk TDS or milk adulteration measurement.
 
-**DS18B20 â€” probe temperature**
+**DS18B20 --- probe temperature**
 - Reads temperature from a digital 1-Wire probe.
 - Firmware checks whether the device returns a plausible connected reading.
 - The measured point depends on where the probe is physically installed.
@@ -330,23 +322,23 @@ The intended cloud path is:
 
 ```text
 Sensors
-  â†“
+  ---
 ESP32 firmware samples and normalizes signals
-  â†“
+  ---
 JSON telemetry payload
-  â†“
+  ---
 Wi-Fi
-  â†“
+  ---
 EMQX Cloud (MQTT over TLS, commonly port 8883)
-  â†“
+  ---
 FastAPI MQTT subscriber (Paho MQTT)
-  â†“
+  ---
 Validate topic + parse JSON
-  â†“
+  ---
 SQLite sensor_events
-  â†“
+  ---
 Session assignment (if a session is active)
-  â†“
+  ---
 Dashboard / dairy session API
 ```
 
@@ -456,7 +448,7 @@ Incoming payloads can express supported measurements using a small set of accept
 
 Invalid or physically implausible values are ignored rather than silently treated as valid readings. A session cannot be completed without a valid positive milk-weight value. Missing pH or turbidity remains incomplete rather than being fabricated.
 
-### 4.4 Milk quality screening â€” what the software does and does not claim
+### 4.4 Milk quality screening --- what the software does and does not claim
 
 The backend has a milk-category comparison helper for cow, buffalo and mixed cow/buffalo milk. It can compare available values against configured reference fields and return statuses for the operator.
 
@@ -512,30 +504,30 @@ Sensor readings can provide context for a human review, but they are not a diagn
 
 ```text
 Navdhara ai verse/
-â”œâ”€â”€ backend/
-â”‚   â”œâ”€â”€ ai/                 # ResNet50 muzzle inference and embedding comparison
-â”‚   â”œâ”€â”€ database/           # SQLite connection, schema and migrations
-â”‚   â”œâ”€â”€ mqtt/               # EMQX MQTT subscriber and telemetry utilities
-â”‚   â”œâ”€â”€ routes/              # FastAPI routers for all platform modules
-â”‚   â””â”€â”€ main.py              # FastAPI application entry point
-â”œâ”€â”€ frontend/
-â”‚   â”œâ”€â”€ css/                 # Landing, dashboard, auth and onboarding styles
-â”‚   â”œâ”€â”€ js/                  # Browser logic and API integration
-â”‚   â”œâ”€â”€ index.html           # Public landing page
-â”‚   â”œâ”€â”€ login.html           # Login
-â”‚   â”œâ”€â”€ onboarding.html      # Onboarding
-â”‚   â”œâ”€â”€ dashboard.html       # Farm dashboard
-â”‚   â””â”€â”€ veterinarian*.html   # Veterinary workspace and join page
-â”œâ”€â”€ firmware/
-â”‚   â”œâ”€â”€ NAVDHARA_Exact_OfflinePlus_MQTT/
-â”‚   â”‚   â”œâ”€â”€ *.ino            # Tracked ESP32 multi-sensor firmware variant
-â”‚   â”‚   â””â”€â”€ navdhara_secrets.example.h
-â”‚   â””â”€â”€ ...                  # Supporting diagnostics and firmware tests
-â”œâ”€â”€ docs/                    # ESP32, telemetry and calibration notes
-â”œâ”€â”€ tests/                   # Backend telemetry and veterinary workflow tests
-â”œâ”€â”€ .env.example             # Backend configuration template
-â”œâ”€â”€ requirements.txt         # Python dependencies
-â””â”€â”€ README.md
+--------- backend/
+---   --------- ai/                 # ResNet50 muzzle inference and embedding comparison
+---   --------- database/           # SQLite connection, schema and migrations
+---   --------- mqtt/               # EMQX MQTT subscriber and telemetry utilities
+---   --------- routes/              # FastAPI routers for all platform modules
+---   --------- main.py              # FastAPI application entry point
+--------- frontend/
+---   --------- css/                 # Landing, dashboard, auth and onboarding styles
+---   --------- js/                  # Browser logic and API integration
+---   --------- index.html           # Public landing page
+---   --------- login.html           # Login
+---   --------- onboarding.html      # Onboarding
+---   --------- dashboard.html       # Farm dashboard
+---   --------- veterinarian*.html   # Veterinary workspace and join page
+--------- firmware/
+---   --------- NAVDHARA_Exact_OfflinePlus_MQTT/
+---   ---   --------- *.ino            # Tracked ESP32 multi-sensor firmware variant
+---   ---   --------- navdhara_secrets.example.h
+---   --------- ...                  # Supporting diagnostics and firmware tests
+--------- docs/                    # ESP32, telemetry and calibration notes
+--------- tests/                   # Backend telemetry and veterinary workflow tests
+--------- .env.example             # Backend configuration template
+--------- requirements.txt         # Python dependencies
+--------- README.md
 ```
 
 ---
@@ -733,10 +725,10 @@ The following are logical next steps, not claims that they are already complete:
 
 ## Documentation
 
-- `docs/DAIRY_ESP32_INTEGRATION.md` â€” dairy ESP32 telemetry contract and session-assignment notes.
-- `docs/DAIRY_SENSOR_ESP32_INTEGRATION.md` â€” sensor integration, wiring precautions and calibration guidance.
-- `backend/ai/models/README.md` â€” AI checkpoint placement and model notes.
-- `/docs` â€” interactive FastAPI route documentation when the backend is running.
+- `docs/DAIRY_ESP32_INTEGRATION.md` --- dairy ESP32 telemetry contract and session-assignment notes.
+- `docs/DAIRY_SENSOR_ESP32_INTEGRATION.md` --- sensor integration, wiring precautions and calibration guidance.
+- `backend/ai/models/README.md` --- AI checkpoint placement and model notes.
+- `/docs` --- interactive FastAPI route documentation when the backend is running.
 
 ## Disclaimer
 

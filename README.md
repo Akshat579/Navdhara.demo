@@ -1,4 +1,4 @@
-﻿# NAVDHARA AI VERSE
+# NAVDHARA AI VERSE
 ### An AI-assisted, IoT-connected dairy farm management and milking workflow platform
 
 <p align="center">
@@ -22,6 +22,8 @@ The core design principle is that **farm-wide environmental readings and cow-spe
 
 ## System architecture
 
+![Navdhara end-to-end system architecture](docs/images/architecture.svg)
+
 ```text
                          NAVDHARA AI VERSE
 â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
@@ -30,28 +32,28 @@ The core design principle is that **farm-wide environmental readings and cow-spe
 â”‚                 HTML / CSS / JavaScript                             â”‚
 â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”¬â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
                                â”‚ HTTP / JSON
-                               â–¼
+                               â-¼
 â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
 â”‚                    FASTAPI APPLICATION                              â”‚
 â”‚ Auth Â· Cow records Â· AI routes Â· Health Â· Milk Â· Reports Â· Settings â”‚
 â”‚ Dairy sessions Â· Sensor history Â· Veterinary workflows              â”‚
 â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”¬â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”¬â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
                    â”‚                             â”‚
-                   â–¼                             â–¼
+                   â-¼                             â-¼
           â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”            â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
           â”‚ SQLite database â”‚            â”‚ Muzzle AI inference  â”‚
           â”‚ farms, users,   â”‚            â”‚ ResNet50 embeddings  â”‚
           â”‚ cows, sessions, â”‚            â”‚ cosine similarity    â”‚
           â”‚ telemetry, etc. â”‚            â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
-          â””â”€â”€â”€â”€â”€â”€â”€â”€â–²â”€â”€â”€â”€â”€â”€â”€â”€â”˜
+          â””â”€â”€â”€â”€â”€â”€â”€â”€â-²â”€â”€â”€â”€â”€â”€â”€â”€â”˜
                    â”‚ MQTT subscriber
                    â”‚ MQTT over TLS
-                   â–¼
+                   â-¼
           â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
           â”‚ EMQX Cloud broker   â”‚
-          â””â”€â”€â”€â”€â”€â”€â”€â”€â–²â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
+          â””â”€â”€â”€â”€â”€â”€â”€â”€â-²â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
                    â”‚ Wi-Fi / MQTT
-                   â–¼
+                   â-¼
           â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
           â”‚ ESP32 DevKit        â”‚
           â”‚ DHT11 Â· MQ135       â”‚
@@ -63,7 +65,7 @@ The core design principle is that **farm-wide environmental readings and cow-spe
 
 ---
 
-# ZONE 1 â€” THE WEB PLATFORM
+# ZONE 1: THE WEB PLATFORM
 ## The farm-facing experience
 
 The web layer is the human interface for Navdhara. It gives farm owners and authorized users a place to register cattle, review information, monitor incoming data and manage daily workflows.
@@ -142,7 +144,7 @@ The veterinary workspace is scoped to the assigned farm. It is a record-manageme
 
 ---
 
-# ZONE 2 â€” THE INTELLIGENCE & BACKEND ZONE
+# ZONE 2: THE INTELLIGENCE & BACKEND
 ## AI identity, API orchestration and data persistence
 
 This zone connects the website, cow records, AI inference and incoming IoT data.
@@ -198,7 +200,7 @@ The inference path is:
 
 1. Receive an uploaded muzzle image.
 2. Open the image and convert it to RGB.
-3. Resize to 256 pixels and center-crop to 224 Ã— 224.
+3. Resize to 256 pixels and center-crop to 224 Ã- 224.
 4. Convert the image to a tensor.
 5. Normalize using ImageNet channel means and standard deviations.
 6. Run the image through the ResNet50 backbone with the classification head replaced by an identity layer.
@@ -252,12 +254,14 @@ Before public deployment:
 
 ---
 
-# ZONE 3 â€” THE HARDWARE & IoT ZONE
+# ZONE 3: THE HARDWARE & IoT
 ## ESP32, sensors, Wi-Fi and MQTT telemetry
 
 This zone connects physical farm measurements to the software platform.
 
 ### 3.1 Hardware platform
+
+![ESP32 multi-sensor hardware overview](docs/images/hardware-overview.svg)
 
 The repository includes ESP32 firmware for a multi-sensor monitoring prototype. The tracked firmware sketch is:
 
@@ -404,12 +408,14 @@ Never copy a pin number from a different firmware variant without checking the s
 
 ---
 
-# ZONE 4 â€” THE DAIRY OPERATIONS ZONE
+# ZONE 4: THE DAIRY OPERATIONS
 ## Cow-wise milking sessions, milk records, screening and veterinary context
 
 This zone brings the cow record and the physical dairy workflow together. It is the part of Navdhara where correct attribution matters most: measurements must belong to the right cow and the right milking event.
 
 ### 4.1 Why a milking session exists
+
+![Cow-wise milking session workflow](docs/images/milking-workflow.svg)
 
 A sensor device can report measurements, but a device alone does not know which cow is being milked. Navdhara therefore uses an explicit session lifecycle:
 

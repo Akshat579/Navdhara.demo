@@ -1,5 +1,9 @@
 # NAVDHARA AI VERSE
 
+<p align="center">
+  <img src="docs/images/team-photo.webp" alt="Navdhara AI Verse team and project exhibition" width="100%">
+</p>
+
 ### An AI-assisted, IoT-connected dairy farm management and milking workflow platform
 
 <p align="center">
